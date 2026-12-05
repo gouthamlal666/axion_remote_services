@@ -52,11 +52,11 @@ export const icon = (name, cls = 'h-6 w-6') =>
 export const badge = (name, { dark = false, size = 'md', cls = '' } = {}) =>
   `<span class="ico ${size === 'sm' ? 'ico-sm' : size === 'lg' ? 'ico-lg' : ''} ${dark ? 'ico-dark' : ''} ${cls}">${icon(name, size === 'sm' ? 'h-[18px] w-[18px]' : size === 'lg' ? 'h-6 w-6' : 'h-[22px] w-[22px]')}</span>`;
 
-export const img = (name, alt, cls = '', { w = 760, h = 505, eager = false, sizes = '' } = {}) =>
+export const img = (name, alt, cls = '', { w = (DIMS[name] || [760])[0], h = (DIMS[name] || [0, 505])[1], eager = false, sizes = '' } = {}) =>
   `<img src="/assets/img/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
 
 // Intrinsic sizes of every photo, so width/height are always correct (no layout shift).
-export const DIMS = {"about-collaboration":[763,507],"accounting":[508,337],"bpo-support":[504,333],"cad-drafting":[504,337],"city-australia":[1200,801],"city-canada":[1200,801],"city-europe":[1200,801],"city-germany":[1200,900],"city-middle-east":[1200,801],"city-new-zealand":[1200,801],"city-singapore":[1200,926],"city-uk":[1200,801],"city-usa":[1200,800],"data-analyst":[508,337],"engineering-designs":[763,507],"healthcare-documentation":[763,507],"hero-slide-office":[1440,1080],"hero-team":[763,507],"industry-banking":[600,600],"industry-energy":[600,600],"industry-engineering":[508,337],"industry-finance":[508,337],"industry-insolvency":[600,600],"industry-professional":[504,337],"medical-coding":[508,333],"office-collab":[1200,675],"operations-team":[508,333],"remote-call":[1200,900]};
+export const DIMS = {"about-collaboration":[1800,1200],"accounting":[1800,1200],"bpo-support":[1800,1201],"cad-drafting":[1800,1201],"city-australia":[1800,1200],"city-canada":[1800,726],"city-europe":[1800,1200],"city-germany":[1800,1013],"city-middle-east":[1800,1200],"city-new-zealand":[1800,1200],"city-singapore":[1800,1199],"city-uk":[1800,1404],"city-usa":[1800,1199],"data-analyst":[1800,1282],"engineering-designs":[1800,1211],"healthcare-documentation":[1800,1013],"hero-slide-office":[1800,1200],"hero-team":[1800,1013],"industry-banking":[1800,1200],"industry-energy":[1800,1201],"industry-engineering":[1800,1200],"industry-finance":[1800,1201],"industry-insolvency":[1800,1201],"industry-professional":[1800,1200],"medical-coding":[1800,1200],"office-collab":[1800,1013],"oil-gas-engineer":[1800,1200],"oil-gas-hero":[1800,1200],"oil-gas-offshore":[1800,1200],"oil-gas-pipeline":[1800,1200],"oil-gas-refinery":[1800,1200],"operations-team":[1800,1200],"remote-call":[1800,1013]};
 export const pic = (name, alt, cls = '', opts = {}) => img(name, alt, cls, { w: (DIMS[name] || [760])[0], h: (DIMS[name] || [0, 505])[1], ...opts });
 
 // A row of photographs used to break up text-heavy pages. items: [name, alt] pairs.
@@ -107,6 +107,7 @@ export const countryHreflang = () => [
 
 // ── <head> ─────────────────────────────────────────────────────────────────
 const gaEnabled = () => /^G-[A-Z0-9]{6,}$/.test(site.ga4Id) && site.ga4Id !== 'G-XXXXXXXXXX';
+const telHref = 'tel:' + site.phone.replace(/[^\d+]/g, '');
 
 export function head({ path, title, description, schema = [], hreflang = [], noindex = false, ogImage = '/assets/img/og-image.jpg', ogType = 'website' }) {
   const fullTitle = /axion/i.test(title) ? title : (title.length <= 44 ? `${title} | AXION Remote Services` : `${title} | AXION`);
@@ -233,6 +234,7 @@ export function header(path) {
         </div>
       </div>
       <a href="/industries/" class="block py-3.5">Industries</a>
+      <a href="/industries/oil-and-gas/" class="block py-3.5">Oil &amp; Gas</a>
       <div x-data="{s:${path.startsWith('/outsourcing')}}">
         <button type="button" @click="s=!s" :aria-expanded="s" class="flex w-full items-center justify-between py-3.5">Where we work <span :class="s&&'rotate-180'" class="transition">${icon('chevron', 'h-5 w-5')}</span></button>
         <div x-show="s" class="grid grid-cols-2 gap-0.5 pb-3 font-sans text-[15px]">
@@ -245,6 +247,7 @@ export function header(path) {
     <div class="space-y-3 border-t border-line p-5">
       <a href="/contact/" data-track="mobile_menu_cta" class="btn-primary w-full">Book a consultation</a>
       <a href="mailto:${site.email}" class="block text-center text-sm text-muted">${site.email}</a>
+      ${site.phone ? `<a href="${telHref}" class="block text-center text-sm text-muted">${site.phone}</a>` : ''}
     </div>
   </div>
 </div>`;
@@ -258,7 +261,7 @@ export function footer() {
 <footer class="bg-navy-950 text-navy-200">
   <div class="container border-b border-white/10 py-14 lg:flex lg:items-end lg:justify-between lg:gap-10">
     <p class="max-w-2xl font-display text-2xl leading-tight text-white sm:text-3xl">${site.slogan}</p>
-    <div class="mt-8 flex flex-wrap gap-3 lg:mt-0"><a href="/contact/" data-track="footer_cta" class="btn-white">Book a consultation</a><a href="mailto:${site.email}" class="btn-ghost-light">${site.email}</a></div>
+    <div class="mt-8 flex flex-wrap gap-3 lg:mt-0"><a href="/contact/" data-track="footer_cta" class="btn-white">Book a consultation</a><a href="mailto:${site.email}" class="btn-ghost-light">${site.email}</a>${site.phone ? `<a href="${telHref}" class="btn-ghost-light">${site.phone}</a>` : ''}</div>
   </div>
   <div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
     <div>
@@ -271,7 +274,7 @@ export function footer() {
     </div>
     ${col('Services', services.map((s) => [`/services/${s.slug}/`, s.short]))}
     ${col('Where we work', countries.map((c) => [`/outsourcing/${c.slug}/`, c.name]))}
-    ${col('Company', [['/about/', 'About'], ['/industries/', 'Industries'], ['/data-security/', 'Data security'], ['/contact/', 'Contact']])}
+    ${col('Company', [['/about/', 'About'], ['/industries/', 'Industries'], ['/industries/oil-and-gas/', 'Oil &amp; Gas'], ['/data-security/', 'Data security'], ['/contact/', 'Contact']])}
   </div>
   <div class="border-t border-white/10">
     <div class="container flex flex-col gap-3 py-6 text-[13px] text-navy-200/70 sm:flex-row sm:items-center sm:justify-between">
@@ -280,6 +283,10 @@ export function footer() {
     </div>
   </div>
 </footer>
+${site.phone || site.whatsapp ? `<div class="fixed bottom-5 right-4 z-[60] flex flex-col gap-3 sm:bottom-6 sm:right-6">
+  ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="Chat with AXION on WhatsApp" title="WhatsApp us" class="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105 hover:bg-[#1ebe5b]"><svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 01-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 016.67 2.77 9.37 9.37 0 012.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0012.05.7C5.8.7.7 5.8.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.3 11.3 0 005.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a>` : ''}
+  ${site.phone ? `<a href="${telHref}" aria-label="Call AXION on ${site.phone}" title="Call ${site.phone}" class="grid h-14 w-14 place-items-center rounded-full bg-brand-600 text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105 hover:bg-brand-700">${icon('phone', 'h-6 w-6')}</a>` : ''}
+</div>` : ''}
 <div x-data="consent" x-cloak x-show="show" x-transition.opacity class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-md rounded-xl border border-line bg-white p-5 shadow-soft sm:inset-x-auto sm:left-6" role="dialog" aria-live="polite" aria-label="Cookie preferences">
   <p class="text-sm leading-relaxed text-muted">We use analytics cookies to understand how this site is used. <a href="/cookie-policy/" class="link">Cookie policy</a></p>
   <div class="mt-4 flex gap-2">
@@ -403,7 +410,7 @@ export function ctaBand(title = 'Ready to streamline your operations?', lead = '
 
 export function serviceCard(s) {
   return `<article class="group relative flex flex-col">
-    <div class="overflow-hidden rounded-2xl">${img(s.img, s.imgAlt, 'aspect-[4/3] w-full object-cover', { w: 508, h: 337 })}</div>
+    <div class="overflow-hidden rounded-2xl">${img(s.img, s.imgAlt, 'aspect-[4/3] w-full object-cover')}</div>
     <div class="flex flex-1 flex-col pt-6">
       <h3 class="text-2xl leading-snug"><a href="/services/${s.slug}/" class="after:absolute after:inset-0 group-hover:text-brand-600">${s.name}</a></h3>
       <p class="mt-2 leading-relaxed text-muted">${s.summary}</p>
@@ -439,17 +446,17 @@ const TZ = { usa: '9.5–12.5 h behind India', canada: '9.5–13.5 h behind Indi
 const REGION = { usa: 'North America', canada: 'North America', uk: 'Europe', germany: 'Europe', europe: 'Europe', 'middle-east': 'Middle East', singapore: 'Asia-Pacific', australia: 'Asia-Pacific', 'new-zealand': 'Asia-Pacific' };
 // City photography for each market (Unsplash licence; see README credits).
 export const CITY = {
-  usa: ['The Manhattan skyline and Brooklyn Bridge in New York', 1200, 800],
-  canada: ['The Toronto skyline and CN Tower across Lake Ontario', 1200, 801],
-  uk: ['Aerial view of London and the River Thames', 1200, 801],
-  australia: ['Sydney Harbour with the Opera House and city skyline', 1200, 801],
-  'new-zealand': ['The Auckland skyline and harbour at sunset', 1200, 801],
-  singapore: ['Marina Bay Sands and the Singapore waterfront', 1200, 926],
-  germany: ['The Frankfurt financial district skyline', 1200, 900],
-  'middle-east': ['The Burj Khalifa and downtown Dubai skyline', 1200, 801],
-  europe: ['A canal lined with historic buildings in Amsterdam', 1200, 801],
+  usa: ['Aerial view of the Manhattan skyline in New York'],
+  canada: ['The Toronto skyline and CN Tower across Lake Ontario'],
+  uk: ['Tower Bridge and the City of London skyline at sunset'],
+  australia: ['Sydney Harbour with the Opera House and city skyline'],
+  'new-zealand': ['The Auckland skyline and Sky Tower from the harbour'],
+  singapore: ['Marina Bay Sands and the Singapore waterfront'],
+  germany: ['The Frankfurt skyline along the River Main'],
+  'middle-east': ['The Burj Khalifa and downtown Dubai skyline at dusk'],
+  europe: ['Historic canal houses along the water in Amsterdam'],
 };
-export const cityImg = (slug, cls, opts = {}) => img(`city-${slug}`, CITY[slug][0], cls, { w: CITY[slug][1], h: CITY[slug][2], ...opts });
+export const cityImg = (slug, cls, opts = {}) => img(`city-${slug}`, CITY[slug][0], cls, opts);
 
 // Representative city and IANA time zone per market, used by the live clocks.
 export const ZONE = {
@@ -467,7 +474,7 @@ export function countryGrid() {
     ${order.map((slug) => { const c = countries.find((x) => x.slug === slug); return `
     <a href="/outsourcing/${c.slug}/" class="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-t border-navy-900/15 py-5 lg:grid-cols-[170px_1fr_1fr_120px_40px]">
       <span class="text-sm text-muted max-lg:col-start-1 max-lg:row-start-2">${REGION[slug]}<span class="lg:hidden"> · ${TZ[slug]}</span></span>
-      <span class="flex items-center gap-4 font-display text-xl text-navy-900 group-hover:text-brand-600 max-lg:row-start-1">${cityImg(slug, 'hidden h-12 w-[72px] shrink-0 rounded object-cover sm:block', { w: 1200, h: 800 })}${c.name}</span>
+      <span class="flex items-center gap-4 font-display text-xl text-navy-900 group-hover:text-brand-600 max-lg:row-start-1">${cityImg(slug, 'hidden h-12 w-[72px] shrink-0 rounded object-cover sm:block')}${c.name}</span>
       <span class="text-[15px] text-muted max-lg:hidden">${TZ[slug]}</span>
       <span class="text-right font-display text-xl text-navy-900 max-lg:row-span-2 max-lg:row-start-1 max-lg:col-start-2 lg:text-left">${clock(ZONE[slug][1])}<span class="block font-sans text-xs text-muted">${ZONE[slug][0]}</span></span>
       <span class="hidden h-10 w-10 place-items-center rounded-full border border-navy-900/15 text-navy-900 transition group-hover:border-navy-900 group-hover:bg-navy-900 group-hover:text-white lg:grid">${icon('arrow', 'h-4 w-4')}</span>

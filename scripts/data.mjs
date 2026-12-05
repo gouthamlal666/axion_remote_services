@@ -14,8 +14,8 @@ export const site = {
 
   // ── Contact details ── TODO(client): confirm before launch.
   email: 'info@axionremoteservices.com',
-  phone: '', // e.g. '+91 00000 00000' — leave empty to hide everywhere
-  whatsapp: '', // digits only incl. country code, e.g. '919999999999' — empty hides the button
+  phone: '+91 884-8322612', // shown as written; tel: links use digits only — empty hides it everywhere
+  whatsapp: '918848322612', // digits only incl. country code, e.g. '919999999999' — empty hides the button
   linkedin: '', // full URL of the LinkedIn company page — empty hides the icon
   addressLocality: '', // e.g. 'Kochi'
   addressRegion: '', // e.g. 'Kerala'
@@ -237,7 +237,7 @@ export const services = [
 
 // ── Industries ───────────────────────────────────────────────────────────────
 export const industries = [
-  { name: 'Oil & Gas and Oilfield Services', icon: 'droplet', text: 'Drafting, documentation and back-office support for energy and oilfield service companies.' },
+  { name: 'Oil & Gas and Oilfield Services', icon: 'droplet', href: '/industries/oil-and-gas/', priority: true, text: 'Drafting, documentation and back-office support for energy and oilfield service companies.' },
   { name: 'Banking and Financial Services', icon: 'bank', text: 'Data processing, reconciliations and operational support for financial institutions.' },
   { name: 'Insolvency and Financial Restructuring', icon: 'scale', text: 'Case administration, document handling and data organisation for insolvency teams.' },
   { name: 'Insurance', icon: 'umbrella', text: 'Document processing, data verification and administrative support for insurers.' },
@@ -246,6 +246,37 @@ export const industries = [
   { name: 'Healthcare and Medical Services', icon: 'pulse', text: 'Medical coding and healthcare administrative support with strict confidentiality.' },
   { name: 'Other Professional and Corporate Services', icon: 'briefcase', text: 'Flexible administrative, accounting and BPO support for corporate teams.' },
 ];
+
+// ── Oil & Gas: AXION's priority sector (homepage feature + /industries/oil-and-gas/) ──
+export const oilGas = {
+  path: '/industries/oil-and-gas/',
+  title: 'Oil & Gas Outsourcing Services | AXION Remote Services',
+  description: 'Remote CAD drafting, engineering documentation, field data, contract accounting and back-office support for oil & gas, oilfield service and energy companies.',
+  h1: 'Remote support for oil &amp; gas and oilfield service companies',
+  lead: 'Drafting, documentation, field data, accounting and back-office support for upstream, midstream and oilfield service teams, delivered remotely by a skilled team in India.',
+  intro: 'Oil and gas operations generate a constant flow of drawings, field tickets, well records, invoices and compliance documents. AXION Remote Services gives operators, oilfield service companies and EPC contractors dependable remote capacity for this work, so engineers, field supervisors and finance teams can stay focused on operations.',
+  areas: [
+    ['drafting', 'Drafting and engineering drawings', 'P&amp;IDs, piping and facility layouts, well site and lease drawings, as-built updates and drawing conversions in AutoCAD.', 'cad-drafting-engineering-services'],
+    ['clipboard', 'Technical documentation and document control', 'Document registers, transmittals, revision control and formatting of procedures, data books and HSE documentation.', 'remote-administrative-services'],
+    ['database', 'Field data and well records', 'Entry and organisation of field tickets, daily reports, production data and well files, including digitising paper records.', 'data-entry-back-office-support'],
+    ['calculator', 'Contract and oilfield accounting support', 'Accounts payable and receivable, invoice and field-ticket matching, vendor reconciliations and month-end preparation.', 'accounting-bookkeeping-services'],
+    ['layers', 'Back-office and operations support', 'Purchase orders, procurement administration, timesheets, crew and contractor paperwork, and day-to-day process support.', 'business-process-outsourcing'],
+    ['trending', 'Reporting and data analysis', 'Compiling recurring operational and cost reports, cleaning datasets and preparing spreadsheets and dashboards for review.', 'data-entry-back-office-support'],
+  ],
+  who: ['Upstream exploration and production operators', 'Oilfield service and equipment companies', 'EPC contractors and engineering consultancies', 'Midstream, pipeline and storage companies', 'Energy and petroleum services firms'],
+  why: [
+    ['target', 'Priority sector for AXION', 'Oil &amp; gas and oilfield services is the first sector we built our service around, and the one we put first.'],
+    ['shield', 'Confidential by default', 'Drawings, well data and commercial documents are handled under NDA and your access rules, using the systems you choose.'],
+    ['clock', 'Work done overnight', 'India’s time difference lets drawings, reports and data entry move forward while your field and office teams are off shift.'],
+    ['sliders', 'Flexible capacity', 'Scale support up for drilling programmes, shutdowns and project peaks, and back down when activity slows.'],
+  ],
+  faqs: [
+    ['What oil and gas work can you take on remotely?', 'Typical tasks include CAD drafting and as-built updates, document control, field ticket and well data entry, contract accounting support, procurement administration and recurring reporting. We agree scope, formats and review steps with you before work starts.'],
+    ['Do you work in our own systems and templates?', 'Yes. We follow your drawing standards, title blocks, document numbering and accounting procedures, and work in the systems and file locations you provide according to your access policies.'],
+    ['How do you protect drawings and well data?', 'Team members work under confidentiality agreements, access is limited to what each task needs, and we follow the data-handling requirements you set. See our data security page for more detail.'],
+    ['Can you support project peaks or shutdowns?', 'Yes. Support can start with one specialist and scale to a larger team for drilling programmes, turnarounds or project close-out, then reduce when the workload drops.'],
+  ],
+};
 
 export const whyChoose = [
   ['International Business Experience', 'Our foundation is built on international professional experience and an understanding of the operational requirements of multinational organisations.', 'globe'],

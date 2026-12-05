@@ -1,4 +1,4 @@
-import { site, services, industries, whyChoose, security, homeFaqs, countries, process as PROCESS } from './data.mjs';
+import { site, services, industries, whyChoose, security, homeFaqs, countries, oilGas, process as PROCESS } from './data.mjs';
 import {
   abs, icon, img, layout, pageHero, sectionHead, faqBlock, contactSection, ctaBand, serviceCard, processSteps,
   industryGrid, countryGrid, breadcrumbSchema, faqSchema, orgId, countryHreflang, enquiryForm, CITY, cityImg, clock, pic, photoBand, badge,
@@ -67,6 +67,27 @@ export function home() {
   </div>
 </section>
 
+<!-- OIL & GAS: priority sector feature -->
+<section class="section relative overflow-hidden bg-white" id="oil-and-gas">
+  <div class="container grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+    <div class="relative pb-10 pr-6 sm:pr-14">
+      <div class="overflow-hidden rounded-[26px] shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]">${pic('oil-gas-offshore', 'An offshore oil and gas production platform at sea', 'aspect-[4/3.3] w-full object-cover')}</div>
+      <div class="absolute bottom-0 right-0 w-[46%] overflow-hidden rounded-[20px] border-[6px] border-white shadow-[0_18px_45px_-15px_rgba(1,31,68,.35)]">${pic('oil-gas-engineer', 'A process engineer at an oil and gas facility', 'aspect-[4/3.4] w-full object-cover')}</div>
+      <div class="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-navy-950/85 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur">${icon('droplet', 'h-4 w-4 text-brand-400')} Priority sector</div>
+    </div>
+    <div>
+      ${eyebrow('Oil &amp; Gas and oilfield services')}
+      <h2 class="h2">Remote support built for <span class="text-brand-600">oil &amp; gas operations</span></h2>
+      <p class="mt-5 text-[16px] leading-[1.8] text-muted">${oilGas.intro}</p>
+      <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">${oilGas.areas.map(([, t]) => tick(t)).join('')}</ul>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="${oilGas.path}" data-track="home_oilgas_primary" class="btn-accent ${pill}">Explore oil &amp; gas support ${icon('arrow', 'h-4 w-4')}</a>
+        <a href="/contact/" data-track="home_oilgas_secondary" class="btn-light ${pill}">Talk to an expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT: photo collage + story -->
 <section class="section" id="about">
   <div class="container grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
@@ -101,7 +122,7 @@ export function home() {
     </div>
     <div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       ${services.map((s) => `<article class="group relative flex flex-col items-center">
-        <div class="w-full overflow-hidden rounded-[20px] shadow-[0_12px_30px_-12px_rgba(1,31,68,.2)]">${img(s.img, s.imgAlt, 'aspect-[4/3.6] w-full object-cover transition duration-700 group-hover:scale-[1.04]', { w: 508, h: 337 })}</div>
+        <div class="w-full overflow-hidden rounded-[20px] shadow-[0_12px_30px_-12px_rgba(1,31,68,.2)]">${img(s.img, s.imgAlt, 'aspect-[4/3.6] w-full object-cover transition duration-700 group-hover:scale-[1.04]')}</div>
         <div class="relative z-10 -mt-20 flex w-[86%] flex-1 flex-col items-center rounded-2xl border-b-2 border-brand-500 bg-white px-6 pb-6 pt-7 text-center shadow-[0_14px_36px_-12px_rgba(1,31,68,.18)]">
           <h3 class="text-[1.2rem] leading-snug"><a href="/services/${s.slug}/" class="after:absolute after:inset-0">${s.name}</a></h3>
           <p class="mt-3 line-clamp-3 text-[14px] leading-relaxed text-muted">${s.summary}</p>
@@ -162,9 +183,9 @@ export function home() {
   <div class="container relative">
     ${head('Industry expertise', 'Remote support across <span class="text-brand-400">multiple industries</span>', 'Specialised operational support for oil and gas, banking, financial services, insolvency, insurance, engineering, construction, healthcare and other professional sectors.', true)}
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      ${industries.map((ind, i) => `<article class="group overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.05] transition duration-300 hover:-translate-y-1.5 hover:border-brand-400/50">
-        <div class="relative h-44 overflow-hidden">${pic(INDI[i], ind.name, 'h-full w-full object-cover transition duration-500 group-hover:scale-105')}<span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/70 to-transparent"></span></div>
-        <div class="p-6">${badge(ind.icon, { dark: true, size: 'sm' })}<h3 class="mt-4 text-[1.05rem] !text-white">${ind.name}</h3><p class="mt-2 text-[14px] leading-relaxed text-navy-200">${ind.text}</p></div>
+      ${industries.map((ind, i) => `<article class="group relative overflow-hidden rounded-[20px] border ${ind.priority ? 'border-brand-400/60 bg-white/[0.09]' : 'border-white/10 bg-white/[0.05]'} transition duration-300 hover:-translate-y-1.5 hover:border-brand-400/50">
+        <div class="relative h-44 overflow-hidden">${pic(INDI[i], ind.name, 'h-full w-full object-cover transition duration-500 group-hover:scale-105')}<span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/70 to-transparent"></span>${ind.priority ? '<span class="absolute left-3 top-3 rounded-full bg-brand-500 px-3 py-1 text-[12px] font-semibold text-white">Priority sector</span>' : ''}</div>
+        <div class="p-6">${badge(ind.icon, { dark: true, size: 'sm' })}<h3 class="mt-4 text-[1.05rem] !text-white">${ind.href ? `<a href="${ind.href}" class="after:absolute after:inset-0">${ind.name}</a>` : ind.name}</h3><p class="mt-2 text-[14px] leading-relaxed text-navy-200">${ind.text}</p>${ind.href ? `<span class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-400">Learn more ${icon('arrow', 'h-3.5 w-3.5')}</span>` : ''}</div>
       </article>`).join('')}
     </div>
     <div class="mt-8 flex flex-col items-start justify-between gap-5 rounded-[18px] border border-white/15 bg-white/[0.05] px-6 py-5 sm:flex-row sm:items-center">
@@ -315,7 +336,7 @@ ${pageHero({ eyebrow: 'Our services', h1: 'Remote services for every core busine
 <section class="section bg-soft-wash">
   <div class="container space-y-6">
     ${services.map((s, i) => `<article class="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-      <div class="overflow-hidden rounded-2xl ${i % 2 ? 'lg:order-2' : ''}">${img(s.img, s.imgAlt, 'aspect-[3/2] w-full object-cover', { w: 508, h: 337 })}</div>
+      <div class="overflow-hidden rounded-2xl ${i % 2 ? 'lg:order-2' : ''}">${img(s.img, s.imgAlt, 'aspect-[3/2] w-full object-cover')}</div>
       <div>${badge(s.icon, { size: 'lg' })}<h2 class="mt-5 text-2xl sm:text-3xl"><a href="/services/${s.slug}/" class="hover:text-brand-600">${s.name}</a></h2><p class="mt-3 leading-relaxed text-muted">${s.intro.split('. ')[0]}.</p>
       <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">${s.items.map(([n]) => check(n, '!text-sm')).join('')}</ul>
       <a href="/services/${s.slug}/" class="btn-primary mt-6">Learn more ${icon('arrow', 'h-4 w-4')}</a></div>
@@ -389,18 +410,18 @@ export function industriesPage() {
   const description = 'Remote support for oil & gas, banking, insolvency, insurance, engineering, construction, healthcare and corporate services businesses worldwide.';
   const crumbs = [['Home', '/'], ['Industries', path]];
   const features = [
-    ['industry-energy', 'Oil & Gas and Energy', 'Drafting, engineering documentation, contract accounting and back-office support for energy and oilfield service companies.', 'cad-drafting-engineering-services', 600, 600],
-    ['industry-banking', 'Banking & Financial Services', 'Reconciliations, financial data processing and accounting support for banks and financial institutions.', 'accounting-bookkeeping-services', 600, 600],
-    ['industry-insolvency', 'Insolvency & Restructuring', 'Case administration, document handling and financial data support for insolvency and restructuring firms.', 'business-process-outsourcing', 600, 600],
-    ['industry-engineering', 'Engineering & Construction', 'CAD drafting, as-built drawings and engineering documentation to keep project teams organised.', 'cad-drafting-engineering-services', 508, 337],
-    ['medical-coding', 'Healthcare & Medical Services', 'Medical coding and healthcare admin support with confidentiality at the centre.', 'medical-coding-services', 508, 333],
-    ['industry-professional', 'Professional & Corporate Services', 'Flexible administrative, bookkeeping and BPO support for corporate and professional teams.', 'remote-administrative-services', 504, 337],
+    ['oil-gas-refinery', 'Oil & Gas and Energy', 'Our priority sector: drafting, engineering documentation, field data, contract accounting and back-office support for operators and oilfield service companies.', 'oil-gas'],
+    ['industry-banking', 'Banking & Financial Services', 'Reconciliations, financial data processing and accounting support for banks and financial institutions.', 'accounting-bookkeeping-services'],
+    ['industry-insolvency', 'Insolvency & Restructuring', 'Case administration, document handling and financial data support for insolvency and restructuring firms.', 'business-process-outsourcing'],
+    ['industry-engineering', 'Engineering & Construction', 'CAD drafting, as-built drawings and engineering documentation to keep project teams organised.', 'cad-drafting-engineering-services'],
+    ['medical-coding', 'Healthcare & Medical Services', 'Medical coding and healthcare admin support with confidentiality at the centre.', 'medical-coding-services'],
+    ['industry-professional', 'Professional & Corporate Services', 'Flexible administrative, bookkeeping and BPO support for corporate and professional teams.', 'remote-administrative-services'],
   ];
   const body = `
 ${pageHero({ eyebrow: 'Industries', h1: 'Industry-aware remote support', lead: 'AXION Remote Services aims to support businesses across multiple industries — shaping our support around the way your organisation works.', crumbs, image: 'industry-engineering', imageAlt: 'Engineers reviewing drawings on an industrial project site' })}
 <section class="section">
   <div class="container">
-    <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${features.map(([im, t, d, slug, w, h], fi) => { const ic = ['droplet', 'bank', 'scale', 'drafting', 'pulse', 'briefcase'][fi]; return `<article class="group"><div class="relative"><div class="overflow-hidden rounded-2xl">${img(im, t + ' – AXION Remote Services', 'aspect-[3/2] w-full object-cover', { w, h })}</div>${badge(ic, { size: 'lg', cls: '!absolute -bottom-7 left-6 !bg-white !bg-none' })}</div><div class="pt-12"><h2 class="text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p><a href="/services/${slug}/" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">Related service ${icon('arrow', 'h-4 w-4')}</a></div></article>`; }).join('')}</div>
+    <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${features.map(([im, t, d, slug], fi) => { const ic = ['droplet', 'bank', 'scale', 'drafting', 'pulse', 'briefcase'][fi]; const og = slug === 'oil-gas'; return `<article class="group ${og ? 'sm:col-span-2 lg:col-span-1' : ''}"><div class="relative"><div class="overflow-hidden rounded-2xl ${og ? 'ring-2 ring-brand-500 ring-offset-4' : ''}">${img(im, t + ' – AXION Remote Services', 'aspect-[3/2] w-full object-cover')}</div>${og ? '<span class="absolute left-4 top-4 rounded-full bg-brand-500 px-3 py-1 text-[12px] font-semibold text-white">Priority sector</span>' : ''}${badge(ic, { size: 'lg', cls: '!absolute -bottom-7 left-6 !bg-white !bg-none' })}</div><div class="pt-12"><h2 class="text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p><a href="${og ? oilGas.path : `/services/${slug}/`}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">${og ? 'Explore oil &amp; gas support' : 'Related service'} ${icon('arrow', 'h-4 w-4')}</a></div></article>`; }).join('')}</div>
   </div>
 </section>
 <section class="section bg-navy-950">
@@ -408,6 +429,55 @@ ${pageHero({ eyebrow: 'Industries', h1: 'Industry-aware remote support', lead: '
 </section>
 ${ctaBand('Don’t see your industry listed?', 'Our flexible remote support model adapts to most professional and corporate environments. Let’s talk about your requirements.')}`;
   return { path, html: layout({ path, title, description, schema: [webPage(path, title, description, 'CollectionPage'), breadcrumbSchema(crumbs)] }, body) };
+}
+
+// ═══════════════════════════ OIL & GAS (priority industry) ═══════════════════════════
+export function oilGasPage() {
+  const o = oilGas;
+  const path = o.path;
+  const crumbs = [['Home', '/'], ['Industries', '/industries/'], ['Oil & Gas', path]];
+  const svc = {
+    '@type': 'Service', '@id': abs(path + '#service'), name: 'Oil & Gas Outsourcing Services', serviceType: 'Remote business support for the oil and gas industry',
+    description: o.description, url: abs(path), provider: { '@id': orgId }, image: abs('/assets/img/oil-gas-hero.webp'), areaServed: countries.flatMap((c) => c.areaServed),
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Oil & Gas support', itemListElement: o.areas.map(([, n]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n.replace(/&amp;/g, '&') } })) },
+  };
+  const body = `
+${pageHero({ eyebrow: 'Priority sector · Oil &amp; Gas', h1: o.h1, lead: o.lead, crumbs, image: 'oil-gas-hero', imageAlt: 'A semi-submersible drilling rig offshore' })}
+<section class="section">
+  <div class="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <span class="eyebrow">Overview</span>
+      <h2 class="h2">More capacity for the paperwork behind every well, pipeline and project</h2>
+      <p class="lead mt-5">${o.intro}</p>
+      <ul class="mt-8 space-y-3">${o.who.map((w) => check(w)).join('')}</ul>
+    </div>
+    <div class="grid grid-cols-2 gap-3 sm:gap-5">
+      <div class="col-span-2 overflow-hidden rounded-2xl">${pic('oil-gas-refinery', 'Refinery storage tanks and process units at golden hour', 'aspect-[16/9] w-full object-cover')}</div>
+      <div class="overflow-hidden rounded-2xl">${pic('oil-gas-engineer', 'A process engineer at an oil and gas facility', 'aspect-[4/3] w-full object-cover')}</div>
+      <div class="overflow-hidden rounded-2xl">${pic('oil-gas-pipeline', 'A pipeline running through a mountain valley', 'aspect-[4/3] w-full object-cover')}</div>
+    </div>
+  </div>
+</section>
+<section class="section bg-soft-wash">
+  <div class="container">
+    ${sectionHead('What we handle', 'Oil &amp; gas support services', 'Remote support across engineering, data, finance and administration, shaped around your standards and systems.')}
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${o.areas.map(([ic, t, d, slug]) => `<article class="group flex flex-col rounded-2xl border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-brand-400/60 hover:shadow-soft">${badge(ic)}<h3 class="mt-5 text-xl">${t}</h3><p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">${d}</p><a href="/services/${slug}/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">Related service ${icon('arrow', 'h-4 w-4')}</a></article>`).join('')}</div>
+  </div>
+</section>
+<section class="section relative isolate overflow-hidden bg-navy-950 text-white">
+  ${pic('industry-energy', '', 'absolute inset-0 -z-20 h-full w-full object-cover opacity-30')}
+  <div class="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950 via-navy-950/90 to-navy-900/70" aria-hidden="true"></div>
+  <div class="container">
+    ${sectionHead('Why AXION', 'Why oil &amp; gas teams work with us', '', { light: true })}
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${o.why.map(([ic, t, d]) => `<div class="rounded-2xl border border-white/15 bg-white/[0.06] p-7 backdrop-blur">${badge(ic, { dark: true, size: 'sm' })}<h3 class="mt-5 text-lg !text-white">${t}</h3><p class="mt-2 text-[14px] leading-relaxed text-navy-200">${d}</p></div>`).join('')}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">${sectionHead('How it works', 'Getting started with oil &amp; gas support')}${processSteps()}</div>
+</section>
+${faqBlock(o.faqs, { title: 'Oil &amp; gas support: frequently asked questions', photo: 'oil-gas-engineer' })}
+${contactSection({ source: 'industry_oil_gas', service: 'Oil & Gas support', title: 'Tell us about your oil &amp; gas workload.', photo: 'oil-gas-offshore' })}`;
+  return { path, html: layout({ path, title: o.title, description: o.description, ogImage: '/assets/img/oil-gas-og.jpg', schema: [webPage(path, o.title, o.description), svc, breadcrumbSchema(crumbs), faqSchema(o.faqs)] }, body) };
 }
 
 // ═══════════════════════════ DATA SECURITY ═══════════════════════════
@@ -449,7 +519,7 @@ ${pageHero({ eyebrow: 'Contact', h1: 'Let’s talk about your remote support nee
   <div class="container grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
     <div class="space-y-5">
       <a href="mailto:${site.email}" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('mail')}<span class="min-w-0"><span class="block text-sm font-semibold text-muted">Email us</span><span class="block break-all font-display text-lg font-semibold text-navy-900">${site.email}</span></span></a>
-      ${site.phone ? `<a href="tel:${site.phone.replace(/\s/g, '')}" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('phone')}<span><span class="block text-sm font-semibold text-muted">Call us</span><span class="block font-display text-lg font-semibold text-navy-900">${site.phone}</span></span></a>` : ''}
+      ${site.phone ? `<a href="tel:${site.phone.replace(/[^\d+]/g, '')}" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('phone')}<span><span class="block text-sm font-semibold text-muted">Call us</span><span class="block font-display text-lg font-semibold text-navy-900">${site.phone}</span></span></a>` : ''}
       ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('whatsapp')}<span><span class="block text-sm font-semibold text-muted">WhatsApp</span><span class="block font-display text-lg font-semibold text-navy-900">Chat with us</span></span></a>` : ''}
       <div class="card group flex items-center gap-4 p-6">${badge('pin')}<span><span class="block text-sm font-semibold text-muted">Head office</span><span class="block font-display text-lg font-semibold text-navy-900">${[site.addressLocality, site.addressRegion, site.addressCountry].filter(Boolean).join(', ')}</span><span class="block text-sm text-muted">Serving clients worldwide</span></span></div>
       <div class="card group flex items-center gap-4 p-6">${badge('clock')}<span><span class="block text-sm font-semibold text-muted">Working hours</span><span class="block font-display text-lg font-semibold text-navy-900">Aligned to your time zone</span><span class="block text-sm text-muted">Overlap hours arranged per engagement</span></span></div>

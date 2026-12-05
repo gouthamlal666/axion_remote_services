@@ -11,7 +11,7 @@ const out = join(root, 'dist');
 if (existsSync(out)) rmSync(out, { recursive: true });
 
 const pages = [
-  P.home(), P.about(), P.servicesIndex(), ...services.map(P.servicePage), P.industriesPage(), P.dataSecurity(),
+  P.home(), P.about(), P.servicesIndex(), ...services.map(P.servicePage), P.industriesPage(), P.oilGasPage(), P.dataSecurity(),
   P.contact(), P.outsourcingHub(), ...countries.map(P.countryPage), P.thankYou(), P.privacy(), P.terms(), P.cookies(), P.notFound(),
 ];
 
