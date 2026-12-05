@@ -1,0 +1,7 @@
+# Netlify: build the static site and publish the generated dist/ folder.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
