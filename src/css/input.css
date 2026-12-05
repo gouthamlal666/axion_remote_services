@@ -75,7 +75,7 @@
 
   /* Cursor spotlight on cards. */
   .spot { position: relative; }
-  .spot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(74,165,240,.16), transparent 60%); }
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(18,58,107,.08), transparent 60%); }
   .spot:hover::before { opacity: 1; }
   #main .btn-accent, #main .btn-primary, #main .btn-white { transition-property: color, background-color, border-color, box-shadow, translate, transform; transition-duration: .35s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
 
@@ -91,7 +91,7 @@
   .hero-dot.is-paused > span { animation-play-state: paused; }
   .hero-frame { animation: frame-in 1.3s cubic-bezier(.7,0,.2,1) .15s both; }
 
-  .scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #0b85eb, #4aa5f0 60%, #b0d8fa); pointer-events: none; }
+  .scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #011f44, #3f6597 60%, #aebdd2); pointer-events: none; }
   .to-top { @apply fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-navy-900 text-white shadow-lift transition duration-300 hover:-translate-y-1 hover:bg-brand-600; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
   .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 

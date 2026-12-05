@@ -7,9 +7,9 @@ export default {
     extend: {
       colors: {
         navy: { 50: '#eef2f8', 100: '#d6dfeb', 200: '#aebdd2', 700: '#17396a', 800: '#0a2a55', 900: '#011f44', 950: '#00142e' },
-        brand: { 50: '#eef7fe', 100: '#d8ecfd', 200: '#b0d8fa', 400: '#4aa5f0', 500: '#0b85eb', 600: '#0870c8', 700: '#075aa1' },
-        // The logo has no warm colour: the accent is the logo's orbit azure.
-        accent: { 500: '#0b85eb' },
+        // Navy-led palette: accents use the logo navy family; 400 stays light for use on dark backgrounds.
+        brand: { 50: '#eef2f8', 100: '#d6dfeb', 200: '#aebdd2', 400: '#8fb0dc', 500: '#123a6b', 600: '#0b2f5e', 700: '#06244a' },
+        accent: { 500: '#123a6b' },
         mist: '#f3f5f8',
         line: '#dde2e8',
         ink: '#011f44',

@@ -279,7 +279,7 @@ export const oilGas = {
 
 export const whyChoose = [
   ['International Business Experience', 'Our foundation is built on international professional experience and an understanding of the operational requirements of multinational organisations.', 'globe'],
-  ['Multi-Industry Capabilities', 'We offer diverse services across engineering, accounting, administration, data processing, and business operations.', 'layers'],
+  ['Multi-Industry Capabilities', 'We offer diverse services across oil & gas, engineering, accounting, administration, data processing, and business operations.', 'layers'],
   ['Cost-Effective Solutions', 'Our remote service model helps businesses optimise operating costs while maintaining reliable service delivery.', 'trending'],
   ['Flexible & Scalable Support', 'Flexible engagement models adapted to individual business requirements, workloads, and operational needs.', 'sliders'],
   ['Quality & Accuracy', 'We emphasise accuracy, accountability, confidentiality, and consistency in every assignment.', 'target'],

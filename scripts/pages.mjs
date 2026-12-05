@@ -53,12 +53,12 @@ export function home() {
       <div class="animate-rise">${eyebrow('Your global business support partner')}</div>
       <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem]">Your trusted partner for <span class="text-brand-600">global remote business support</span></h1>
       <p class="animate-rise mt-5 text-[17px] font-semibold text-brand-600 [animation-delay:200ms]">${site.slogan}</p>
-      <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-muted [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Engineering drawings, accounts, data, medical coding and administration for oil &amp; gas and other industries, handled by a skilled team in India.</p>
+      <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-muted [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Oil &amp; gas drafting and documentation, engineering drawings, accounts, data, medical coding and administration, handled by a skilled team in India.</p>
       <div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
         <a href="/contact/" data-track="home_hero_primary" class="btn-accent ${pill}">Talk to an expert ${icon('arrow', 'h-4 w-4')}</a>
         <a href="#services" data-track="home_hero_secondary" class="btn-light ${pill}">Explore our services</a>
       </div>
-      <p class="animate-rise mt-8 flex flex-wrap items-center gap-x-3 [animation-delay:440ms] gap-y-2 text-[14px] text-muted">${['drafting', 'calculator', 'database', 'medical'].map((i) => `<span class="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-600 shadow-sm ring-1 ring-line">${icon(i, 'h-4 w-4')}</span>`).join('')}<span class="ml-1">Engineering, accounting, data and administration</span></p>
+      <p class="animate-rise mt-8 flex flex-wrap items-center gap-x-3 [animation-delay:440ms] gap-y-2 text-[14px] text-muted">${['droplet', 'drafting', 'calculator', 'database', 'medical'].map((i) => `<span class="grid h-8 w-8 place-items-center rounded-full bg-white text-navy-900 shadow-sm ring-1 ring-line">${icon(i, 'h-4 w-4')}</span>`).join('')}<span class="ml-1">Oil &amp; gas, engineering, accounting, data and administration</span></p>
     </div>
     <div class="animate-rise relative order-first [animation-delay:250ms] lg:order-none">
       <div data-tilt class="hero-frame relative overflow-hidden rounded-[20px] border-[5px] sm:rounded-[26px] sm:border-[8px] border-white bg-navy-900 shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]" x-data="heroSlider(${HERO_SLIDES.length})" @mouseenter="paused=true" @mouseleave="paused=false" @touchstart.passive="tx=$event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)" role="region" aria-roledescription="carousel" aria-label="Highlights">
@@ -126,7 +126,7 @@ export function home() {
     <div>
       ${eyebrow(`Established in India in ${site.foundingYear}`)}
       <h2 class="h2 max-w-xl">International experience. Reliable remote expertise.</h2>
-      <p class="mt-6 text-[16px] leading-[1.85] text-muted">AXION Remote Services is a professional remote business support and outsourcing provider, delivering administrative, technical, engineering and business process solutions to multinational companies. Established in India in ${site.foundingYear} in collaboration with Canadian business associates, AXION was founded to give international businesses dependable, cost-effective and high-quality remote operational support.</p>
+      <p class="mt-6 text-[16px] leading-[1.85] text-muted">AXION Remote Services is a professional remote business support and outsourcing provider, delivering administrative, technical, engineering and business process solutions to multinational companies, with oil &amp; gas and oilfield services as our priority sector. Established in India in ${site.foundingYear} in collaboration with Canadian business associates, AXION was founded to give international businesses dependable, cost-effective and high-quality remote operational support.</p>
       <p class="mt-4 text-[16px] leading-[1.85] text-muted">We help organisations manage essential functions remotely, improving efficiency, optimising costs and freeing teams to focus on core business.</p>
       <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">${whyChoose.map(([t]) => tick(t.replace('Long-Term Business Partnerships', 'Long-term client partnerships'))).join('')}</ul>
       <a href="/about/" class="btn-dark ${pill} mt-9">Discover AXION ${icon('arrow', 'h-4 w-4')}</a>
@@ -140,7 +140,7 @@ export function home() {
     <div class="mx-auto mb-14 max-w-3xl text-center">
       ${eyebrow('Remote business support services')}
       <h2 class="h2">A complete range of <span class="text-brand-600">remote services</span></h2>
-      <p class="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.8] text-muted">From CAD drafting and engineering documentation to bookkeeping, medical coding, data entry, back-office operations and virtual administrative assistance, our support is shaped around your business requirements.</p>
+      <p class="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.8] text-muted">From oil &amp; gas drafting, CAD and engineering documentation to bookkeeping, medical coding, data entry, back-office operations and virtual administrative assistance, our support is shaped around your business requirements.</p>
       <ul class="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3 text-left">${['Support shaped around your workflow', 'Clear communication and defined processes', 'Quality-conscious delivery and review'].map((t) => tick(t)).join('')}</ul>
       <a href="/contact/" data-track="services_cta" class="btn-accent ${pill} mt-8">Discuss your requirements ${icon('arrow', 'h-4 w-4')}</a>
     </div>
@@ -150,7 +150,7 @@ export function home() {
         <div class="relative z-10 -mt-20 flex w-[86%] flex-1 flex-col items-center rounded-2xl border-b-2 border-brand-500 bg-white px-6 pb-6 pt-7 text-center shadow-[0_14px_36px_-12px_rgba(1,31,68,.18)]">
           <h3 class="text-[1.2rem] leading-snug"><a href="/services/${s.slug}/" class="after:absolute after:inset-0">${s.name}</a></h3>
           <p class="mt-3 line-clamp-3 text-[14px] leading-relaxed text-muted">${s.summary}</p>
-          <span class="mt-5 grid h-12 w-12 place-items-center rounded-full bg-brand-500 text-white transition group-hover:translate-x-1 group-hover:bg-navy-900" aria-hidden="true">${icon('arrow', 'h-5 w-5')}</span>
+          <span class="mt-5 grid h-12 w-12 place-items-center rounded-full bg-navy-900 text-white transition group-hover:translate-x-1 group-hover:bg-navy-700" aria-hidden="true">${icon('arrow', 'h-5 w-5')}</span>
         </div>
       </article>`).join('')}
     </div>
@@ -191,7 +191,7 @@ export function home() {
     <div>
       ${eyebrow('Business process outsourcing')}
       <h2 class="h2">Give your team more room to focus.</h2>
-      <p class="mt-6 text-[16px] leading-[1.85] text-muted">Delegate repeatable operational tasks and create more capacity for strategic work. The support model is built around your processes, volumes and service expectations, from one remote professional to a dedicated team.</p>
+      <p class="mt-6 text-[16px] leading-[1.85] text-muted">Delegate repeatable operational tasks and create more capacity for strategic work. The support model is built around your processes, volumes and service expectations, from one remote professional to a dedicated team, including field tickets, procurement and admin for oil &amp; gas operations.</p>
       <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">${bpo.items.slice(0, 6).map(([t]) => tick(t)).join('')}</ul>
       <a href="/services/${bpo.slug}/" class="btn-dark ${pill} mt-9">Plan your BPO workflow ${icon('arrow', 'h-4 w-4')}</a>
     </div>
