@@ -29,7 +29,7 @@ const webPage = (path, name, description, type = 'WebPage') => ({ '@type': type,
 // ═══════════════════════════ HOME ═══════════════════════════
 // Hero slider: [image, alt text]. Change or reorder slides here.
 const HERO_SLIDES = [
-  ['hero-team', 'An AXION remote professional working with a client team'],
+  ['hero-team', 'A modern open-plan office with a glass-walled meeting area'],
   ['oil-gas-offshore', 'An offshore oil and gas production platform at sea'],
   ['cad-drafting', 'CAD drawings being prepared on a monitor'],
 ];
@@ -96,7 +96,7 @@ export function home() {
   <div class="container grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
     <div class="relative pb-10 pr-6 sm:pr-14">
       <div class="overflow-hidden rounded-[26px] shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]">${pic('oil-gas-offshore', 'An offshore oil and gas production platform at sea', 'aspect-[4/3.3] w-full object-cover')}</div>
-      <div class="absolute bottom-0 right-0 w-[46%] overflow-hidden rounded-[20px] border-[6px] border-white shadow-[0_18px_45px_-15px_rgba(1,31,68,.35)]">${pic('oil-gas-engineer', 'A process engineer at an oil and gas facility', 'aspect-[4/3.4] w-full object-cover')}</div>
+      <div class="absolute bottom-0 right-0 w-[46%] overflow-hidden rounded-[20px] border-[6px] border-white shadow-[0_18px_45px_-15px_rgba(1,31,68,.35)]">${pic('oil-gas-engineer', 'An oil pump jack working in an oilfield', 'aspect-[4/3.4] w-full object-cover')}</div>
       <div class="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-navy-950/85 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur">${icon('droplet', 'h-4 w-4 text-brand-400')} Priority sector</div>
     </div>
     <div>
@@ -118,9 +118,9 @@ export function home() {
     <div class="relative h-[400px] sm:h-[500px]">
       <span class="absolute -left-3 bottom-[3%] h-16 w-16 rounded-full bg-brand-200" aria-hidden="true"></span>
       <span class="absolute -right-1 top-[27%] h-24 w-24 rounded-full bg-brand-500" aria-hidden="true"></span>
-      <div class="absolute right-[7%] top-0 h-[78%] w-[72%] overflow-hidden rounded-[20px] shadow-[0_18px_45px_-15px_rgba(1,31,68,.3)]">${pic('about-collaboration', 'AXION team members discussing a client’s operational priorities', 'h-full w-full object-cover')}</div>
+      <div class="absolute right-[7%] top-0 h-[78%] w-[72%] overflow-hidden rounded-[20px] shadow-[0_18px_45px_-15px_rgba(1,31,68,.3)]">${pic('about-collaboration', 'A modern office building interior with glass and steel', 'h-full w-full object-cover')}</div>
       <div class="absolute bottom-[4%] left-0 z-10 h-[46%] w-[55%] overflow-hidden rounded-[18px] border-[7px] border-white shadow-[0_18px_40px_-15px_rgba(1,31,68,.3)]">${pic('engineering-designs', 'A technical professional reviewing engineering designs', 'h-full w-full object-cover')}</div>
-      <div class="absolute -bottom-[1%] right-0 z-20 h-[40%] w-[39%] overflow-hidden rounded-[18px] border-[7px] border-white shadow-[0_18px_40px_-15px_rgba(1,31,68,.3)]">${pic('healthcare-documentation', 'A healthcare documentation specialist at work', 'h-full w-full object-cover')}</div>
+      <div class="absolute -bottom-[1%] right-0 z-20 h-[40%] w-[39%] overflow-hidden rounded-[18px] border-[7px] border-white shadow-[0_18px_40px_-15px_rgba(1,31,68,.3)]">${pic('healthcare-documentation', 'Organised files and records in a filing drawer', 'h-full w-full object-cover')}</div>
       <div class="absolute left-[4%] top-[7%] z-30 rounded-2xl bg-white px-5 py-4 shadow-[0_12px_30px_-10px_rgba(1,31,68,.3)]"><strong class="block text-[15px] tracking-[0.12em] text-navy-900">AXION</strong><span class="text-[12px] leading-snug text-muted">Remote support<br>with a human touch</span></div>
     </div>
     <div>
@@ -181,7 +181,7 @@ export function home() {
       <div class="mt-8 grid gap-5 sm:grid-cols-2">${med.items.slice(0, 4).map(([t, d]) => `<div class="border-l-2 border-brand-500 pl-4"><b class="block text-[15px] font-semibold text-white">${t}</b><span class="text-[13px] leading-snug text-navy-200">${d}</span></div>`).join('')}</div>
       <a href="/services/${med.slug}/" class="btn-accent ${pill} mt-9">Medical coding services ${icon('arrow', 'h-4 w-4')}</a>
     </div>
-    <div class="overflow-hidden rounded-[24px] border-[7px] border-white/10 shadow-[0_20px_55px_rgba(0,0,0,.35)]">${pic('medical-coding', 'A medical coder reviewing clinical documentation at dual monitors', 'aspect-[4/3] w-full object-cover')}</div>
+    <div class="overflow-hidden rounded-[24px] border-[7px] border-white/10 shadow-[0_20px_55px_rgba(0,0,0,.35)]">${pic('medical-coding', 'Stethoscopes resting on a calculator keyboard', 'aspect-[4/3] w-full object-cover')}</div>
   </div>
 </section>
 
@@ -196,7 +196,7 @@ export function home() {
       <a href="/services/${bpo.slug}/" class="btn-dark ${pill} mt-9">Plan your BPO workflow ${icon('arrow', 'h-4 w-4')}</a>
     </div>
     <div class="relative overflow-hidden rounded-[24px] shadow-[0_18px_55px_-20px_rgba(1,31,68,.35)]">
-      ${pic('bpo-support', 'A back-office specialist handling client processes', 'aspect-[4/3.4] w-full object-cover')}
+      ${pic('bpo-support', 'A headset on a stand beside a tidy work desk', 'aspect-[4/3.4] w-full object-cover')}
       <div class="absolute bottom-5 left-5 rounded-xl bg-white px-4 py-3 shadow-lg"><strong class="block text-[14px] text-navy-900">Flexible operational capacity</strong><span class="text-[12px] text-brand-600">Designed around your workflow</span></div>
     </div>
   </div>
@@ -312,7 +312,7 @@ export function about() {
   const description = 'Established in India in 2021 with Canadian business associates, AXION provides international businesses with dependable, cost-effective remote support.';
   const crumbs = [['Home', '/'], ['About Us', path]];
   const body = `
-${pageHero({ eyebrow: 'About us', h1: 'Dependable remote support for international businesses', lead: 'Delivering reliable, efficient and scalable remote solutions to businesses worldwide.', crumbs, image: 'about-collaboration', imageAlt: 'AXION Remote Services team collaborating in a modern office' })}
+${pageHero({ eyebrow: 'About us', h1: 'Dependable remote support for international businesses', lead: 'Delivering reliable, efficient and scalable remote solutions to businesses worldwide.', crumbs, image: 'about-collaboration', imageAlt: 'A modern office building interior with glass and steel' })}
 <section class="section">
   <div class="container grid gap-12 lg:grid-cols-[1.15fr_.85fr]">
     <div class="prose-axion max-w-none">
@@ -325,12 +325,12 @@ ${pageHero({ eyebrow: 'About us', h1: 'Dependable remote support for internation
       <p>Our clients and target industries include oilfield and energy companies, banking institutions, insolvency firms, insurance companies, engineering organisations, and other multinational businesses.</p>
     </div>
     <div class="space-y-5">
-      <div class="overflow-hidden rounded-2xl">${pic('about-collaboration', 'AXION team members working together', 'aspect-[16/10] w-full object-cover')}</div>
+      <div class="overflow-hidden rounded-2xl">${pic('about-collaboration', 'A modern office building interior', 'aspect-[16/10] w-full object-cover')}</div>
       <div class="rounded-2xl bg-navy-950 p-8 sm:p-10"><h2 class="text-2xl !text-white">Our vision</h2><p class="mt-4 font-display text-xl leading-snug text-navy-100">To become a trusted international remote services partner, supporting businesses worldwide through professional expertise, technology-driven solutions, and reliable operational support.</p></div>
       <div class="rounded-2xl border border-line p-8 sm:p-10"><h2 class="text-2xl">Our mission</h2><p class="mt-4 font-display text-xl leading-snug text-navy-700">To help organisations operate more efficiently by delivering high-quality, flexible, and cost-effective remote business services while building long-term relationships based on trust, performance, and professionalism.</p></div>
     </div>
   </div>
-  <div class="container mt-16 lg:mt-24">${photoBand([['hero-team', 'An AXION professional supporting an international client'], ['cad-drafting', 'CAD drafting for an engineering client'], ['accounting', 'Bookkeeping and accounts support'], ['medical-coding', 'Medical coding and healthcare administration']])}</div>
+  <div class="container mt-16 lg:mt-24">${photoBand([['hero-team', 'A modern open-plan office'], ['cad-drafting', 'CAD drafting for an engineering client'], ['accounting', 'Bookkeeping and accounts support'], ['medical-coding', 'Medical coding and healthcare administration']])}</div>
 </section>
 <section class="section bg-soft-wash">
   <div class="container">
@@ -355,7 +355,7 @@ export function servicesIndex() {
   const description = 'CAD drafting, data entry & back-office, bookkeeping, medical coding, BPO and virtual admin support for international businesses. Explore AXION services.';
   const crumbs = [['Home', '/'], ['Services', path]];
   const body = `
-${pageHero({ eyebrow: 'Our services', h1: 'Remote services for every core business function', lead: 'A comprehensive range of remote services designed to meet the diverse operational requirements of businesses across industries.', crumbs, image: 'data-analyst', imageAlt: 'Remote data and back-office specialist at work' })}
+${pageHero({ eyebrow: 'Our services', h1: 'Remote services for every core business function', lead: 'A comprehensive range of remote services designed to meet the diverse operational requirements of businesses across industries.', crumbs, image: 'data-analyst', imageAlt: 'A laptop showing a data dashboard on a desk' })}
 <section class="section">
   <div class="container">${sectionHead('What we offer', 'Choose the support your team needs')}<div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">${services.map(serviceCard).join('')}</div></div>
 </section>
@@ -409,7 +409,7 @@ ${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image
     </div>
     <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
       <div class="overflow-hidden rounded-2xl bg-navy-950 text-white">
-        ${pic('hero-team', 'An AXION specialist supporting a client team', 'aspect-[16/10] w-full object-cover')}
+        ${pic('hero-team', 'A modern open-plan office', 'aspect-[16/10] w-full object-cover')}
         <div class="p-7">
         <h2 class="text-xl font-semibold !text-white">Who we support</h2>
         <ul class="mt-4 space-y-3">${s.who.map((w) => `<li class="flex items-start gap-3 text-[15px] text-navy-100/90"><span class="mt-0.5 text-brand-200">${icon('check', 'h-5 w-5')}</span>${w}</li>`).join('')}</ul>
@@ -456,7 +456,7 @@ export function industriesPage() {
     ['industry-professional', 'Professional & Corporate Services', 'Flexible administrative, bookkeeping and BPO support for corporate and professional teams.', 'remote-administrative-services'],
   ];
   const body = `
-${pageHero({ eyebrow: 'Industries', h1: 'Industry-aware remote support', lead: 'AXION Remote Services aims to support businesses across multiple industries — shaping our support around the way your organisation works.', crumbs, image: 'industry-engineering', imageAlt: 'Engineers reviewing drawings on an industrial project site' })}
+${pageHero({ eyebrow: 'Industries', h1: 'Industry-aware remote support', lead: 'AXION Remote Services aims to support businesses across multiple industries — shaping our support around the way your organisation works.', crumbs, image: 'industry-engineering', imageAlt: 'Tower cranes over a building under construction' })}
 <section class="section">
   <div class="container">
     <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${features.map(([im, t, d, slug], fi) => { const ic = ['droplet', 'bank', 'scale', 'drafting', 'pulse', 'briefcase'][fi]; const og = slug === 'oil-gas'; return `<article class="group ${og ? 'sm:col-span-2 lg:col-span-1' : ''}"><div class="relative"><div class="overflow-hidden rounded-2xl ${og ? 'ring-2 ring-brand-500 ring-offset-4' : ''}">${img(im, t + ' – AXION Remote Services', 'aspect-[3/2] w-full object-cover')}</div>${og ? '<span class="absolute left-4 top-4 rounded-full bg-brand-500 px-3 py-1 text-[12px] font-semibold text-white">Priority sector</span>' : ''}${badge(ic, { size: 'lg', cls: '!absolute -bottom-7 left-6 !bg-white !bg-none' })}</div><div class="pt-12"><h2 class="text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p><a href="${og ? oilGas.path : `/services/${slug}/`}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">${og ? 'Explore oil &amp; gas support' : 'Related service'} ${icon('arrow', 'h-4 w-4')}</a></div></article>`; }).join('')}</div>
@@ -491,7 +491,7 @@ ${pageHero({ eyebrow: 'Priority sector · Oil &amp; Gas', h1: o.h1, lead: o.lead
     </div>
     <div class="grid grid-cols-2 gap-3 sm:gap-5">
       <div class="col-span-2 overflow-hidden rounded-2xl">${pic('oil-gas-refinery', 'Refinery storage tanks and process units at golden hour', 'aspect-[16/9] w-full object-cover')}</div>
-      <div class="overflow-hidden rounded-2xl">${pic('oil-gas-engineer', 'A process engineer at an oil and gas facility', 'aspect-[4/3] w-full object-cover')}</div>
+      <div class="overflow-hidden rounded-2xl">${pic('oil-gas-engineer', 'An oil pump jack working in an oilfield', 'aspect-[4/3] w-full object-cover')}</div>
       <div class="overflow-hidden rounded-2xl">${pic('oil-gas-pipeline', 'A pipeline running through a mountain valley', 'aspect-[4/3] w-full object-cover')}</div>
     </div>
   </div>
@@ -539,7 +539,7 @@ export function blogIndex() {
   const description = 'Practical guides on outsourcing drafting, bookkeeping, back-office and oil & gas support from the AXION Remote Services team.';
   const crumbs = [['Home', '/'], ['Blog', path]];
   const body = `
-${pageHero({ eyebrow: 'Insights', h1: 'The AXION blog', lead: 'Practical guides on outsourcing, remote teams and running leaner operations, from drafting and document control to bookkeeping and back-office support.', crumbs, image: 'office-collab', imageAlt: 'A team collaborating around a computer screen', ctas: false })}
+${pageHero({ eyebrow: 'Insights', h1: 'The AXION blog', lead: 'Practical guides on outsourcing, remote teams and running leaner operations, from drafting and document control to bookkeeping and back-office support.', crumbs, image: 'office-collab', imageAlt: 'A bright, modern workspace with desks and plants', ctas: false })}
 <section class="section bg-soft-wash">
   <div class="container grid gap-7 sm:grid-cols-2">${posts.map((p, i) => postCard(p, { big: i === 0 })).join('')}</div>
 </section>
@@ -609,7 +609,7 @@ export function dataSecurity() {
   const description = 'How AXION protects client information: confidentiality, data protection, access control, client compliance, secure handling and employee responsibility.';
   const crumbs = [['Home', '/'], ['Data Security', path]];
   const body = `
-${pageHero({ eyebrow: 'Trust and security', h1: 'Data Security, Confidentiality &amp; Compliance', lead: 'Our Commitment: Your Information, Our Responsibility.', crumbs, image: 'healthcare-documentation', imageAlt: 'Specialist handling confidential documents securely', ctas: false })}
+${pageHero({ eyebrow: 'Trust and security', h1: 'Data Security, Confidentiality &amp; Compliance', lead: 'Our Commitment: Your Information, Our Responsibility.', crumbs, image: 'healthcare-documentation', imageAlt: 'Organised files and records in a filing drawer', ctas: false })}
 <section class="section">
   <div class="container max-w-4xl">
     <div class="prose-axion text-lg">
@@ -622,7 +622,7 @@ ${pageHero({ eyebrow: 'Trust and security', h1: 'Data Security, Confidentiality 
   <div class="container mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">${security.map(([t, d, i]) => `<div class="group border-t border-line pt-6">${badge(i, { size: 'lg' })}<h2 class="mt-5 text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
   <div class="container mt-12 max-w-4xl">
     <p class="text-lg leading-relaxed text-muted">We understand that every client may have different security requirements. Accordingly, we aim to align our operational practices with the applicable requirements and agreed standards of each client engagement.</p>
-    <div class="mt-14 grid items-center gap-10 sm:grid-cols-2"><figure class="border-l-2 border-accent-500 pl-8"><blockquote class="font-display text-2xl leading-tight text-navy-900 sm:text-3xl">Your information, our responsibility.</blockquote><figcaption class="mt-3 text-sm text-muted">The AXION commitment to every client</figcaption></figure><div class="overflow-hidden rounded-2xl">${pic('office-collab', 'The AXION team reviewing client work', 'aspect-[4/3] w-full object-cover')}</div></div>
+    <div class="mt-14 grid items-center gap-10 sm:grid-cols-2"><figure class="border-l-2 border-accent-500 pl-8"><blockquote class="font-display text-2xl leading-tight text-navy-900 sm:text-3xl">Your information, our responsibility.</blockquote><figcaption class="mt-3 text-sm text-muted">The AXION commitment to every client</figcaption></figure><div class="overflow-hidden rounded-2xl">${pic('office-collab', 'A bright, modern workspace', 'aspect-[4/3] w-full object-cover')}</div></div>
   </div>
 </section>
 ${contactSection({ source: 'data_security', title: 'Have specific security requirements?', lead: 'Share your information-security policies and we will discuss how our working practices align with your requirements.' })}`;
@@ -636,7 +636,7 @@ export function contact() {
   const description = 'Contact AXION Remote Services for a free consultation on remote CAD drafting, bookkeeping, data entry, medical coding, BPO and admin support.';
   const crumbs = [['Home', '/'], ['Contact', path]];
   const body = `
-${pageHero({ eyebrow: 'Contact', h1: 'Let’s talk about your remote support needs', lead: 'Tell us about your requirements and our team will respond within one business day with next steps.', crumbs, image: 'remote-call', imageAlt: 'A video call with a distributed team on a laptop', ctas: false })}
+${pageHero({ eyebrow: 'Contact', h1: 'Let’s talk about your remote support needs', lead: 'Tell us about your requirements and our team will respond within one business day with next steps.', crumbs, image: 'remote-call', imageAlt: 'Headphones and a laptop on a work desk', ctas: false })}
 <section class="section !pt-10">
   <div class="container grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
     <div class="space-y-5">
@@ -646,9 +646,9 @@ ${pageHero({ eyebrow: 'Contact', h1: 'Let’s talk about your remote support nee
       <div class="card group flex items-center gap-4 p-6">${badge('pin')}<span><span class="block text-sm font-semibold text-muted">Head office</span><span class="block font-display text-lg font-semibold text-navy-900">${[site.addressLocality, site.addressRegion, site.addressCountry].filter(Boolean).join(', ')}</span><span class="block text-sm text-muted">Serving clients worldwide</span></span></div>
       <div class="card group flex items-center gap-4 p-6">${badge('clock')}<span><span class="block text-sm font-semibold text-muted">Working hours</span><span class="block font-display text-lg font-semibold text-navy-900">Aligned to your time zone</span><span class="block text-sm text-muted">Overlap hours arranged per engagement</span></span></div>
       <div class="grid grid-cols-2 gap-3">
-        <div class="col-span-2 overflow-hidden rounded-2xl">${pic('office-collab', 'The AXION team reviewing a client request', 'aspect-[16/10] w-full object-cover')}</div>
-        <div class="overflow-hidden rounded-2xl">${pic('hero-team', 'An AXION specialist on a client call', 'aspect-square w-full object-cover')}</div>
-        <div class="overflow-hidden rounded-2xl">${pic('operations-team', 'Remote operations team at work', 'aspect-square w-full object-cover')}</div>
+        <div class="col-span-2 overflow-hidden rounded-2xl">${pic('office-collab', 'A bright, modern workspace', 'aspect-[16/10] w-full object-cover')}</div>
+        <div class="overflow-hidden rounded-2xl">${pic('hero-team', 'A modern open-plan office', 'aspect-square w-full object-cover')}</div>
+        <div class="overflow-hidden rounded-2xl">${pic('operations-team', 'Workflow notes on a planning whiteboard', 'aspect-square w-full object-cover')}</div>
       </div>
     </div>
     <div class="rounded-2xl border border-line bg-white p-6 sm:p-10">
@@ -669,7 +669,7 @@ export function outsourcingHub() {
   const description = 'Remote outsourcing for businesses in the USA, Canada, UK, Australia, New Zealand, Singapore, Germany, the Middle East and Europe.';
   const crumbs = [['Home', '/'], ['Global Locations', path]];
   const body = `
-${pageHero({ eyebrow: 'Where we work', h1: 'Remote outsourcing services for businesses worldwide', lead: 'We support international clients across North America, Europe, Asia-Pacific and the Middle East, with working hours aligned to your time zone.', crumbs, image: 'office-collab', imageAlt: 'A remote team reviewing work together around a laptop' })}
+${pageHero({ eyebrow: 'Where we work', h1: 'Remote outsourcing services for businesses worldwide', lead: 'We support international clients across North America, Europe, Asia-Pacific and the Middle East, with working hours aligned to your time zone.', crumbs, image: 'office-collab', imageAlt: 'A bright, modern workspace with desks and plants' })}
 <section class="section">
   <div class="container grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">${countries.map((c) => `
     <a href="/outsourcing/${c.slug}/" class="group flex flex-col">
@@ -679,7 +679,7 @@ ${pageHero({ eyebrow: 'Where we work', h1: 'Remote outsourcing services for busi
       <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">Learn more ${icon('arrow', 'h-4 w-4')}</span>
     </a>`).join('')}</div>
 </section>
-<section class="pb-20"><div class="container">${photoBand([['remote-call', 'Video calls with clients across time zones'], ['office-collab', 'The AXION team reviewing client work'], ['hero-team', 'An AXION specialist supporting an international client'], ['operations-team', 'Ongoing back-office support']])}</div></section>
+<section class="pb-20"><div class="container">${photoBand([['remote-call', 'Headphones and a laptop ready for client calls'], ['office-collab', 'A bright, modern workspace'], ['hero-team', 'A modern open-plan office'], ['operations-team', 'Workflow notes on a planning whiteboard']])}</div></section>
 ${contactSection({ source: 'outsourcing_hub', photo: 'remote-call' })}`;
   return { path, html: layout({ path, title, description, hreflang: countryHreflang(), schema: [webPage(path, title, description, 'CollectionPage'), breadcrumbSchema(crumbs)] }, body) };
 }
@@ -754,7 +754,7 @@ export function thankYou() {
     <p class="lead mx-auto mt-5 max-w-xl">A member of the AXION team will review your requirements and reply within one business day. If it’s urgent, email us at <a class="font-semibold text-brand-600 underline" href="mailto:${site.email}">${site.email}</a>.</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3"><a href="/services/" class="btn-primary">Explore Services</a><a href="/" class="btn-light">Back to Home</a></div>
   </div>
-  <div class="container pb-20">${photoBand([['office-collab', 'The AXION team reviewing client work'], ['hero-team', 'An AXION specialist'], ['remote-call', 'A client video call']])}</div>
+  <div class="container pb-20">${photoBand([['office-collab', 'A bright, modern workspace'], ['hero-team', 'A modern open-plan office'], ['remote-call', 'Headphones and a laptop on a desk']])}</div>
 </section>
 <script>try{if(sessionStorage.getItem('axion_lead')){sessionStorage.removeItem('axion_lead');window.gtag&&gtag('event','enquiry_thank_you_view');}}catch(e){}</script>`;
   return { path, html: layout({ path, title: 'Thank You', description: 'Thank you for contacting AXION Remote Services.', noindex: true }, body) };
@@ -786,7 +786,7 @@ ${pageHero({ h1: 'Privacy Policy', image: 'healthcare-documentation', imageAlt: 
 const legalPage = (path, title, description, h1, html) => {
   const crumbs = [['Home', '/'], [h1, path]];
   const body = `
-${pageHero({ h1, lead: 'Effective date: 2 September 2026', crumbs, ctas: false, image: path.includes('cookie') ? 'data-analyst' : 'about-collaboration', imageAlt: 'The AXION team at work' })}
+${pageHero({ h1, lead: 'Effective date: 2 September 2026', crumbs, ctas: false, image: path.includes('cookie') ? 'data-analyst' : 'about-collaboration', imageAlt: 'A modern workspace' })}
 <section class="section"><div class="container max-w-3xl prose-axion">${html}</div></section>`;
   return { path, html: layout({ path, title, description, schema: [breadcrumbSchema(crumbs)] }, body) };
 };

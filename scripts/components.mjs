@@ -52,7 +52,7 @@ export const img = (name, alt, cls = '', { w = (DIMS[name] || [760])[0], h = (DI
   `<img src="/assets/img/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
 
 // Intrinsic sizes of every photo, so width/height are always correct (no layout shift).
-export const DIMS = {"about-collaboration":[1800,1200],"accounting":[1800,1200],"bpo-support":[1800,1201],"cad-drafting":[1800,1201],"city-australia":[1800,1200],"city-canada":[1800,726],"city-europe":[1800,1200],"city-germany":[1800,1013],"city-middle-east":[1800,1200],"city-new-zealand":[1800,1200],"city-singapore":[1800,1199],"city-uk":[1800,1404],"city-usa":[1800,1199],"data-analyst":[1800,1282],"engineering-designs":[1800,1211],"healthcare-documentation":[1800,1013],"hero-slide-office":[1800,1200],"hero-team":[1800,1013],"industry-banking":[1800,1200],"industry-energy":[1800,1201],"industry-engineering":[1800,1200],"industry-finance":[1800,1201],"industry-insolvency":[1800,1201],"industry-professional":[1800,1200],"medical-coding":[1800,1200],"office-collab":[1800,1013],"oil-gas-engineer":[1800,1200],"oil-gas-hero":[1800,1200],"oil-gas-offshore":[1800,1200],"oil-gas-pipeline":[1800,1200],"oil-gas-refinery":[1800,1200],"operations-team":[1800,1200],"remote-call":[1800,1013]};
+export const DIMS = {"about-collaboration":[1800,2697],"accounting":[1800,2400],"bpo-support":[1800,1350],"cad-drafting":[1800,1201],"city-australia":[1800,1200],"city-canada":[1800,726],"city-europe":[1800,1200],"city-germany":[1800,1013],"city-middle-east":[1800,1200],"city-new-zealand":[1800,1200],"city-singapore":[1800,1199],"city-uk":[1800,1404],"city-usa":[1800,1199],"data-analyst":[1800,1282],"engineering-designs":[1800,1211],"healthcare-documentation":[1800,1200],"hero-slide-office":[1800,1202],"hero-team":[1800,1202],"industry-banking":[1800,1200],"industry-energy":[1800,1201],"industry-engineering":[1800,2274],"industry-finance":[1800,2699],"industry-insolvency":[1800,1200],"industry-professional":[1800,967],"medical-coding":[1800,1200],"office-collab":[1800,1200],"oil-gas-engineer":[1800,1368],"oil-gas-hero":[1800,1200],"oil-gas-offshore":[1800,1200],"oil-gas-pipeline":[1800,1200],"oil-gas-refinery":[1800,1200],"operations-team":[1800,1200],"remote-call":[1800,1200]};
 export const pic = (name, alt, cls = '', opts = {}) => img(name, alt, cls, { w: (DIMS[name] || [760])[0], h: (DIMS[name] || [0, 505])[1], ...opts });
 
 // A row of photographs used to break up text-heavy pages. items: [name, alt] pairs.
@@ -390,7 +390,7 @@ export function contactSection(opts = {}) {
         ${[['Response time', 'Within one business day', 'clock'], ['First conversation', 'Free and without obligation', 'handshake'], ['Confidentiality', 'Respected from the first email', 'lock']].map(([t, d, ic]) => `<div class="flex items-center justify-between gap-6 py-4 text-[15px]"><dt class="flex items-center gap-3 text-muted">${badge(ic, { size: 'sm' })}${t}</dt><dd class="text-right font-medium text-navy-900">${d}</dd></div>`).join('')}
       </dl>
       <p class="mt-8 text-[15px] text-muted">Prefer email? <a href="mailto:${site.email}" class="link">${site.email}</a></p>
-      <div class="mt-10 overflow-hidden rounded-2xl">${pic(opts.photo || 'office-collab', 'The AXION team reviewing a client request together', 'aspect-[16/10] w-full object-cover')}</div>
+      <div class="mt-10 overflow-hidden rounded-2xl">${pic(opts.photo || 'office-collab', 'A bright, modern workspace with desks and plants', 'aspect-[16/10] w-full object-cover')}</div>
     </div>
     <div class="rounded-2xl border border-line bg-white p-6 shadow-soft sm:p-10 lg:col-span-7">
       ${enquiryForm(opts)}
@@ -423,7 +423,7 @@ export function serviceCard(s) {
 }
 
 // Process is a genuine sequence → numbered timeline.
-const STEP_IMG = [['about-collaboration', 'Discussing a client’s processes and priorities'], ['operations-team', 'Reviewing workflows to find tasks suited to remote support'], ['hero-slide-office', 'Shaping a service arrangement around the workload'], ['bpo-support', 'Delivering day-to-day remote support']];
+const STEP_IMG = [['about-collaboration', 'A modern office building interior'], ['operations-team', 'Workflow notes on a planning whiteboard'], ['hero-slide-office', 'A quiet modern office with glass meeting rooms'], ['bpo-support', 'Delivering day-to-day remote support']];
 export function processSteps({ dark = false } = {}) {
   return `<ol class="grid gap-10 border-t ${dark ? 'border-white/15' : 'border-navy-900/15'} sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">${PROCESS.map(([t, d], i) => `
     <li class="relative pt-8">

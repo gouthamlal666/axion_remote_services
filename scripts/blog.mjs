@@ -70,7 +70,7 @@ export const posts = [
     category: 'Accounting',
     date: '2026-11-18',
     image: 'accounting',
-    imageAlt: 'An accountant working through figures with a calculator',
+    imageAlt: 'A calculator on top of printed financial reports',
     related: { href: '/services/accounting-bookkeeping-services/', label: 'Accounting & bookkeeping services' },
     body: `
 <p>For many growing businesses, bookkeeping is the work that slips first. Invoices wait to be entered, bank reconciliations fall behind and month-end becomes a scramble. Outsourcing day-to-day bookkeeping to a skilled remote team in India is a common way to fix this, and it works well when the handover is planned properly.</p>
@@ -115,7 +115,7 @@ export const posts = [
     category: 'Business Process Outsourcing',
     date: '2026-11-04',
     image: 'operations-team',
-    imageAlt: 'A team reviewing workflows together around laptops',
+    imageAlt: 'A whiteboard covered with workflow sticky notes',
     related: { href: '/services/business-process-outsourcing/', label: 'Business process outsourcing' },
     body: `
 <p>Outsourcing works best when you start with the right work. The ideal first tasks are frequent, follow clear steps and are easy to check. They free up your team’s time quickly and give you confidence before you hand over anything more complex. Here are seven areas that usually fit well.</p>
