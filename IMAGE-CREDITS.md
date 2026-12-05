@@ -1,6 +1,6 @@
 # Image credits
 
-Photos in `src/assets/img/` (except logos, icons and `og-image.jpg`) are from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required. Downloaded December 2026 at 1800px wide and converted to WebP. `oil-gas-og.jpg` is a 1200×630 crop of `oil-gas-hero`.
+Photos in `src/assets/img/` (except logos, icons and `og-image.jpg`) are from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required. Downloaded December 2026 at 1800px wide and converted to WebP. `oil-gas-og.jpg` and the blog share images `og-<image>.jpg` are 1200×630 crops of the matching photo below.
 
 | File | Unsplash source image |
 |---|---|

@@ -1,4 +1,4 @@
-// Tiny zero-dependency preview server for dist/ (clean URLs + mocked enquiry endpoint).
+// Tiny zero-dependency preview server for dist/ (clean URLs).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, dirname } from 'node:path';
@@ -10,11 +10,6 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 createServer(async (req, res) => {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (url === '/api/enquiry.php' && req.method === 'POST') {
-    let body = ''; for await (const c of req) body += c;
-    console.log('[mock enquiry]', body);
-    res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"ok":true}');
-  }
   let file = join(dist, url);
   if (!file.startsWith(dist)) { res.writeHead(403); return res.end(); }
   try { if ((await stat(file)).isDirectory()) file = join(file, 'index.html'); } catch { /* fallthrough */ }

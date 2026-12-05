@@ -1,11 +1,22 @@
 import { site, services, industries, whyChoose, security, homeFaqs, countries, oilGas, process as PROCESS } from './data.mjs';
 import {
-  abs, icon, img, layout, pageHero, sectionHead, faqBlock, contactSection, ctaBand, serviceCard, processSteps,
+  abs, icon, img, layout, pageHero, breadcrumbs, sectionHead, faqBlock, contactSection, ctaBand, serviceCard, processSteps,
   industryGrid, countryGrid, breadcrumbSchema, faqSchema, orgId, countryHreflang, enquiryForm, CITY, cityImg, clock, pic, photoBand, badge,
 } from './components.mjs';
+import { posts } from './blog.mjs';
 
 const check = (t, cls = '') => `<li class="check-li ${cls}"><span class="check-dot">${icon('check', 'h-3.5 w-3.5')}</span><span>${t}</span></li>`;
 const svcBySlug = (slug) => services.find((s) => s.slug === slug);
+// Articles that point at a page (via post.related.href), for "Related reading" blocks.
+const relatedPosts = (href) => posts.filter((p) => p.related.href === href);
+const readingBlock = (list, title = 'Related reading') => (list.length ? `
+<section class="py-14">
+  <div class="container">
+    <div class="mb-8 flex items-end justify-between gap-6"><h2 class="text-2xl sm:text-3xl">${title}</h2><a href="/blog/" class="hidden items-center gap-2 text-sm font-semibold text-brand-600 sm:inline-flex">All articles ${icon('arrow', 'h-4 w-4')}</a></div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">${list.map((p) => `<article class="group relative overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-soft"><div class="overflow-hidden">${pic(p.image, p.imageAlt, 'aspect-[16/9] w-full object-cover')}</div><div class="p-6"><p class="text-[12px] font-semibold text-brand-600">${p.category}</p><h3 class="mt-2 text-lg leading-snug"><a href="/blog/${p.slug}/" class="after:absolute after:inset-0 group-hover:text-brand-600">${p.title}</a></h3></div></article>`).join('')}</div>
+  </div>
+</section>` : '');
+
 const serviceSchema = (s, extra = {}) => ({
   '@type': 'Service', '@id': abs(`/services/${s.slug}/#service`), name: s.name, serviceType: s.short, description: s.description,
   url: abs(`/services/${s.slug}/`), provider: { '@id': orgId }, image: abs(`/assets/img/${s.img}.webp`),
@@ -16,6 +27,12 @@ const serviceSchema = (s, extra = {}) => ({
 const webPage = (path, name, description, type = 'WebPage') => ({ '@type': type, '@id': abs(path) + '#webpage', url: abs(path), name, description, isPartOf: { '@id': abs('/#website') }, about: { '@id': orgId }, inLanguage: 'en' });
 
 // ═══════════════════════════ HOME ═══════════════════════════
+// Hero slider: [image, alt text, caption]. Change or reorder slides here.
+const HERO_SLIDES = [
+  ['hero-team', 'An AXION remote professional working with a client team', 'Remote teams that work like your own'],
+  ['oil-gas-offshore', 'An offshore oil and gas production platform at sea', 'Oil &amp; gas · our priority sector'],
+  ['cad-drafting', 'CAD drawings being prepared on a monitor', 'Engineering drawings &amp; CAD drafting'],
+];
 export function home() {
   const path = '/';
   const title = 'AXION Remote Services | Global Remote Business Outsourcing';
@@ -34,7 +51,7 @@ export function home() {
   <div class="container relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
     <div>
       <div class="animate-rise">${eyebrow('Your global business support partner')}</div>
-      <h1 class="animate-rise [animation-delay:100ms] max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem]">Your trusted partner for <span class="text-brand-600">global remote business support</span></h1>
+      <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem]">Your trusted partner for <span class="text-brand-600">global remote business support</span></h1>
       <p class="animate-rise mt-5 text-[17px] font-semibold text-brand-600 [animation-delay:200ms]">${site.slogan}</p>
       <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-muted [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Engineering drawings, accounts, data, medical coding and administration, handled by a skilled team in India.</p>
       <div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
@@ -44,7 +61,17 @@ export function home() {
       <p class="animate-rise mt-8 flex flex-wrap items-center gap-x-3 [animation-delay:440ms] gap-y-2 text-[14px] text-muted">${['drafting', 'calculator', 'database', 'medical'].map((i) => `<span class="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-600 shadow-sm ring-1 ring-line">${icon(i, 'h-4 w-4')}</span>`).join('')}<span class="ml-1">Engineering, accounting, data and administration</span></p>
     </div>
     <div class="animate-rise relative pb-8 pl-2 pr-2 [animation-delay:250ms] sm:pl-6 sm:pr-6">
-      <div data-tilt class="overflow-hidden rounded-[26px] border-[8px] border-white shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]">${pic('hero-team', 'An AXION remote professional working with a client team', 'aspect-[5/4] w-full object-cover', { eager: true })}</div>
+      <div data-tilt class="hero-frame relative overflow-hidden rounded-[26px] border-[8px] border-white bg-navy-900 shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]" x-data="heroSlider(${HERO_SLIDES.length})" @mouseenter="paused=true" @mouseleave="paused=false" @touchstart.passive="tx=$event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)" role="region" aria-roledescription="carousel" aria-label="Highlights">
+        <div class="relative aspect-[5/4]">
+          ${HERO_SLIDES.map(([im, alt], i) => `<div class="hero-slide ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i} }" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true" :aria-hidden="n !== ' + i + '"' : ':aria-hidden="n !== 0"'}>${pic(im, alt, 'h-full w-full object-cover', i === 0 ? { eager: true } : {})}</div>`).join('')}
+          <span class="pointer-events-none absolute inset-x-0 top-0 z-[2] h-1/3 bg-gradient-to-b from-navy-950/55 to-transparent" aria-hidden="true"></span>
+        </div>
+        <div class="absolute left-5 top-5 z-10 flex items-center gap-3">
+          <div class="flex gap-1.5">${HERO_SLIDES.map((_, i) => `<button type="button" @click="go(${i})" class="hero-dot ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i}, 'is-paused': paused }" aria-label="Show slide ${i + 1}"><span></span></button>`).join('')}</div>
+        
+          <p class="sr-only" aria-live="polite">${HERO_SLIDES.map(([, , cap], i) => `<span class="hero-cap ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i} }">${cap}</span>`).join('')}</p>
+        </div>
+      </div>
       <div class="float-slow absolute -left-1 bottom-0 z-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-[0_18px_45px_-15px_rgba(1,31,68,.3)] sm:-left-4">${badge('target', { size: 'sm' })}<span><strong class="block text-[14px] text-navy-900">Quality-led delivery</strong><span class="text-[12px] text-muted">Agreed checks on every task</span></span></div>
       <div class="float-slower absolute right-0 top-8 z-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-[0_18px_45px_-15px_rgba(1,31,68,.3)] sm:-right-2">${badge('trending', { size: 'sm' })}<span><strong class="block text-[14px] text-navy-900">Built to scale</strong><span class="text-[12px] text-muted">One specialist or a full team</span></span></div>
     </div>
@@ -259,6 +286,7 @@ export function home() {
   </div>
 </section>
 
+${readingBlock(posts.slice(0, 3), 'Latest insights')}
 ${faqBlock(homeFaqs, { photo: '' })}
 
 <!-- CONTACT: pitch panel + form -->
@@ -331,7 +359,7 @@ export function servicesIndex() {
   const body = `
 ${pageHero({ eyebrow: 'Our services', h1: 'Remote services for every core business function', lead: 'A comprehensive range of remote services designed to meet the diverse operational requirements of businesses across industries.', crumbs, image: 'data-analyst', imageAlt: 'Remote data and back-office specialist at work' })}
 <section class="section">
-  <div class="container"><div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">${services.map(serviceCard).join('')}</div></div>
+  <div class="container">${sectionHead('What we offer', 'Choose the support your team needs')}<div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">${services.map(serviceCard).join('')}</div></div>
 </section>
 <section class="section bg-soft-wash">
   <div class="container space-y-6">
@@ -395,6 +423,7 @@ ${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image
     <div class="mt-6 flex flex-wrap justify-center gap-2">${countries.map((c) => `<a href="/outsourcing/${c.slug}/" class="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-navy-900 transition hover:border-brand-400 hover:text-brand-600">${cityImg(c.slug, 'h-8 w-8 rounded-full object-cover')}${c.name}</a>`).join('')}</div>
   </div>
 </section>
+${readingBlock(relatedPosts(path))}
 ${faqBlock(s.faqs, { title: `${s.short}: frequently asked questions` })}
 <section class="section">
   <div class="container">${sectionHead('Related services', 'You may also need')}<div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">${related.map(serviceCard).join('')}</div></div>
@@ -475,9 +504,93 @@ ${pageHero({ eyebrow: 'Priority sector · Oil &amp; Gas', h1: o.h1, lead: o.lead
 <section class="section">
   <div class="container">${sectionHead('How it works', 'Getting started with oil &amp; gas support')}${processSteps()}</div>
 </section>
+${readingBlock(relatedPosts(path), 'Oil &amp; gas guides')}
 ${faqBlock(o.faqs, { title: 'Oil &amp; gas support: frequently asked questions', photo: 'oil-gas-engineer' })}
 ${contactSection({ source: 'industry_oil_gas', service: 'Oil & Gas support', title: 'Tell us about your oil &amp; gas workload.', photo: 'oil-gas-offshore' })}`;
   return { path, html: layout({ path, title: o.title, description: o.description, ogImage: '/assets/img/oil-gas-og.jpg', schema: [webPage(path, o.title, o.description), svc, breadcrumbSchema(crumbs), faqSchema(o.faqs)] }, body) };
+}
+
+// ═══════════════════════════ BLOG ═══════════════════════════
+const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const readMins = (html) => Math.max(1, Math.round(html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220));
+const postMeta = (p, light = false) => `<p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] ${light ? 'text-navy-100' : 'text-muted'}"><span class="rounded-full ${light ? 'bg-white/15 text-white' : 'bg-brand-50 text-brand-600'} px-3 py-1 font-semibold">${p.category}</span><time datetime="${p.date}">${fmtDate(p.date)}</time><span aria-hidden="true">·</span><span>${readMins(p.body)} min read</span></p>`;
+const postCard = (p, { big = false } = {}) => `<article class="group relative flex flex-col overflow-hidden rounded-[20px] border border-line bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-soft ${big ? 'sm:col-span-2 lg:grid lg:grid-cols-2' : ''}">
+  <div class="overflow-hidden">${pic(p.image, p.imageAlt, `w-full object-cover transition duration-500 group-hover:scale-105 ${big ? 'aspect-[16/10] lg:h-full lg:aspect-auto' : 'aspect-[16/10]'}`)}</div>
+  <div class="flex flex-1 flex-col p-6 ${big ? 'lg:justify-center lg:p-12' : 'sm:p-7'}">
+    ${postMeta(p)}
+    <h2 class="mt-4 ${big ? 'text-2xl sm:text-[2rem] sm:leading-tight' : 'text-xl'}"><a href="/blog/${p.slug}/" class="after:absolute after:inset-0 group-hover:text-brand-600">${p.title}</a></h2>
+    <p class="mt-3 flex-1 text-[15px] leading-relaxed text-muted">${p.excerpt}</p>
+    <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">Read article ${icon('arrow', 'h-4 w-4')}</span>
+  </div>
+</article>`;
+
+export function blogIndex() {
+  const path = '/blog/';
+  const title = 'Outsourcing Guides & Insights | AXION Remote Services';
+  const description = 'Practical guides on outsourcing drafting, bookkeeping, back-office and oil & gas support from the AXION Remote Services team.';
+  const crumbs = [['Home', '/'], ['Blog', path]];
+  const body = `
+${pageHero({ eyebrow: 'Insights', h1: 'The AXION blog', lead: 'Practical guides on outsourcing, remote teams and running leaner operations, from drafting and document control to bookkeeping and back-office support.', crumbs, image: 'office-collab', imageAlt: 'A team collaborating around a computer screen', ctas: false })}
+<section class="section bg-soft-wash">
+  <div class="container grid gap-7 sm:grid-cols-2">${posts.map((p, i) => postCard(p, { big: i === 0 })).join('')}</div>
+</section>
+${ctaBand('Have a workload you’d like to hand over?', 'Tell us about the tasks taking up your team’s time and we’ll suggest a practical place to start.')}`;
+  const schema = [webPage(path, title, description, 'CollectionPage'), breadcrumbSchema(crumbs),
+    { '@type': 'Blog', '@id': abs(path + '#blog'), url: abs(path), name: 'AXION Remote Services Blog', publisher: { '@id': orgId }, blogPost: posts.map((p) => ({ '@id': abs(`/blog/${p.slug}/#article`) })) }];
+  return { path, html: layout({ path, title, description, schema }, body) };
+}
+
+export function blogPost(p) {
+  const path = `/blog/${p.slug}/`;
+  const crumbs = [['Home', '/'], ['Blog', '/blog/'], [p.seoTitle || p.title, path]];
+  const others = posts.filter((x) => x.slug !== p.slug);
+  const body = `
+<section class="relative isolate overflow-hidden bg-navy-950 text-white">
+  <div class="absolute inset-0 -z-20">${pic(p.image, '', 'h-full w-full object-cover', { eager: true })}</div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/55" aria-hidden="true"></div>
+  <div class="container py-16 sm:py-20 lg:py-24">
+    <div class="max-w-3xl">
+      <div class="animate-rise">${breadcrumbs(crumbs, { light: true })}</div>
+      <div class="animate-rise mt-2 [animation-delay:80ms]">${postMeta(p, true)}</div>
+      <h1 class="animate-rise mt-5 text-[2rem] leading-[1.12] !text-white [animation-delay:160ms] sm:text-[2.6rem] lg:text-[3rem]">${p.title}</h1>
+      <p class="animate-rise mt-5 max-w-2xl text-lg leading-relaxed text-navy-100 [animation-delay:240ms]">${p.excerpt}</p>
+      <p class="animate-rise mt-7 flex items-center gap-3 text-[14px] text-navy-100 [animation-delay:320ms]"><img src="/favicon.svg" alt="" width="36" height="36" class="h-9 w-9 rounded-full bg-white p-1.5"><span>By the <strong class="text-white">AXION Remote Services</strong> team</span></p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+    <article class="min-w-0">
+      <div class="overflow-hidden rounded-2xl">${pic(p.image, p.imageAlt, 'aspect-[16/9] w-full object-cover')}</div>
+      <div class="prose-axion mt-10 max-w-3xl text-[17px]">${p.body}</div>
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+        <a href="/blog/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600"><span class="rotate-180">${icon('arrow', 'h-4 w-4')}</span> All articles</a>
+        <a href="/contact/" data-track="blog_bottom_cta" class="btn-primary">Book a consultation</a>
+      </div>
+    </article>
+    <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+      <div class="overflow-hidden rounded-2xl bg-navy-950 p-7 text-white">
+        <p class="text-[13px] font-semibold text-brand-200">Related service</p>
+        <h2 class="mt-2 text-xl !text-white">${p.related.label}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-navy-200">See how AXION can take this work off your team’s plate.</p>
+        <a href="${p.related.href}" class="btn-white mt-5 !rounded-full">Learn more ${icon('arrow', 'h-4 w-4')}</a>
+      </div>
+      <div class="rounded-2xl border border-line p-7">
+        <h2 class="text-xl">More articles</h2>
+        <ul class="mt-4 space-y-5">${others.map((o) => `<li><a href="/blog/${o.slug}/" class="group flex gap-4"><span class="block w-24 shrink-0 overflow-hidden rounded-lg">${pic(o.image, '', 'aspect-[4/3] w-full object-cover')}</span><span><span class="block text-[12px] font-semibold text-brand-600">${o.category}</span><span class="mt-1 block text-[15px] font-semibold leading-snug text-navy-900 group-hover:text-brand-600">${o.title}</span></span></a></li>`).join('')}</ul>
+      </div>
+      <div class="rounded-2xl bg-mist p-7"><h2 class="text-xl">Talk to us</h2><p class="mt-2 text-sm text-muted">Call <a href="tel:${site.phone.replace(/[^\d+]/g, '')}" class="link">${site.phone}</a> or email <a href="mailto:${site.email}" class="link break-all">${site.email}</a>.</p></div>
+    </aside>
+  </div>
+</section>
+${ctaBand()}`;
+  const article = {
+    '@type': 'BlogPosting', '@id': abs(path + '#article'), mainEntityOfPage: abs(path), headline: p.title, description: p.description,
+    image: [abs(`/assets/img/og-${p.image}.jpg`), abs(`/assets/img/${p.image}.webp`)], datePublished: p.date, dateModified: p.updated || p.date, articleSection: p.category,
+    wordCount: p.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
+    author: { '@type': 'Organization', name: site.name, url: abs('/') }, publisher: { '@id': orgId }, inLanguage: 'en',
+  };
+  return { path, html: layout({ path, title: p.seoTitle || p.title, description: p.description, ogType: 'article', ogImage: `/assets/img/og-${p.image}.jpg`, article: { published: p.date, modified: p.updated || p.date, section: p.category }, schema: [webPage(path, p.title, p.description), article, breadcrumbSchema(crumbs)] }, body) };
 }
 
 // ═══════════════════════════ DATA SECURITY ═══════════════════════════

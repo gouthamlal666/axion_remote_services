@@ -7,7 +7,6 @@ export const site = {
   name: 'AXION Remote Services',
   shortName: 'AXION',
   url: 'https://www.axionremoteservices.com', // no trailing slash
-  tagline: 'Your Trusted Partner for Global Remote Business Support',
   slogan: 'Your Business. Our Remote Expertise.',
   foundingYear: 2021,
   foundingCountry: 'IN',
@@ -251,7 +250,7 @@ export const industries = [
 export const oilGas = {
   path: '/industries/oil-and-gas/',
   title: 'Oil & Gas Outsourcing Services | AXION Remote Services',
-  description: 'Remote CAD drafting, engineering documentation, field data, contract accounting and back-office support for oil & gas, oilfield service and energy companies.',
+  description: 'Remote CAD drafting, engineering documentation, field data, accounting and back-office support for oil & gas and oilfield service companies.',
   h1: 'Remote support for oil &amp; gas and oilfield service companies',
   lead: 'Drafting, documentation, field data, accounting and back-office support for upstream, midstream and oilfield service teams, delivered remotely by a skilled team in India.',
   intro: 'Oil and gas operations generate a constant flow of drawings, field tickets, well records, invoices and compliance documents. AXION Remote Services gives operators, oilfield service companies and EPC contractors dependable remote capacity for this work, so engineers, field supervisors and finance teams can stay focused on operations.',
@@ -410,7 +409,7 @@ export const countries = [
     slug: 'middle-east', name: 'Middle East', fullName: 'the Middle East', code: 'AE', hreflang: ['en-AE', 'en-SA', 'en-QA', 'en-OM', 'en-KW', 'en-BH'], spelling: 'uk',
     areaServed: ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain'].map((n) => ({ '@type': 'Country', name: n })),
     title: 'Outsourcing Services in UAE, Saudi & Qatar | AXION',
-    description: 'Oil & gas drafting, engineering documentation, accounting and back-office outsourcing for companies in the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain.',
+    description: 'Oil & gas drafting, engineering documentation, accounting and back-office outsourcing for the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain.',
     h1: 'Remote Outsourcing Services for the Middle East',
     keywords: ['outsourcing services UAE', 'oil and gas drafting services Middle East', 'back office outsourcing Dubai', 'bookkeeping outsourcing Saudi Arabia', 'CAD drafting Qatar'],
     intro: 'Energy, construction, engineering and financial-services companies across the GCC partner with AXION Remote Services for drafting, documentation, accounting and back-office support. Our team understands the pace and documentation demands of large oil & gas and infrastructure projects.',

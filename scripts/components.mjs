@@ -8,7 +8,6 @@ export const BUILD = Date.now().toString(36);
 const P = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   arrow: 'M5 12h14M13 6l6 6-6 6',
-  arrowUp: 'M7 17L17 7M8 7h9v9',
   chevron: 'M6 9l6 6 6-6',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6L6 18',
@@ -39,9 +38,6 @@ const P = {
   target: 'M12 21a9 9 0 100-18 9 9 0 000 18z M12 16.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9z M12 12h.01',
   handshake: 'M8 12l3-3 3 2 3-3 4 4-7 7-6-5z M3 11l4-4 3 2 M21 11l-3-3',
   clock: 'M12 21a9 9 0 100-18 9 9 0 000 18z M12 7v5l3 2',
-  user: 'M12 11a4 4 0 100-8 4 4 0 000 8z M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8',
-  team: 'M12 10a3 3 0 100-6 3 3 0 000 6z M5 11a2.5 2.5 0 100-5 2.5 2.5 0 000 5z M19 11a2.5 2.5 0 100-5 2.5 2.5 0 000 5z M7 20c0-2.8 2.2-5 5-5s5 2.2 5 5 M1.5 18c0-2.2 1.6-4 3.5-4 M22.5 18c0-2.2-1.6-4-3.5-4',
-  refresh: 'M20 11a8 8 0 00-14.9-3.5M4 4v4h4 M4 13a8 8 0 0014.9 3.5M20 20v-4h-4',
   whatsapp: 'M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 01-2.3-2.3l.8-1-1-2L9 8.5z',
   linkedin: 'M4 9h3.5v11H4z M5.75 6.5a1.75 1.75 0 100-3.5 1.75 1.75 0 000 3.5z M10.5 9H14v1.6c.6-1 1.8-1.8 3.5-1.8 2.6 0 3.5 1.7 3.5 4.5V20h-3.5v-6c0-1.3-.4-2.2-1.6-2.2-1.3 0-1.9.9-1.9 2.2v6h-3.5z',
 };
@@ -109,8 +105,8 @@ export const countryHreflang = () => [
 const gaEnabled = () => /^G-[A-Z0-9]{6,}$/.test(site.ga4Id) && site.ga4Id !== 'G-XXXXXXXXXX';
 const telHref = 'tel:' + site.phone.replace(/[^\d+]/g, '');
 
-export function head({ path, title, description, schema = [], hreflang = [], noindex = false, ogImage = '/assets/img/og-image.jpg', ogType = 'website' }) {
-  const fullTitle = /axion/i.test(title) ? title : (title.length <= 44 ? `${title} | AXION Remote Services` : `${title} | AXION`);
+export function head({ path, title, description, schema = [], hreflang = [], noindex = false, ogImage = '/assets/img/og-image.jpg', ogType = 'website', article = null }) {
+  const fullTitle = /axion/i.test(title) ? title : (title.length <= 36 ? `${title} | AXION Remote Services` : `${title} | AXION`);
   const canonical = abs(path);
   const ld = { '@context': 'https://schema.org', '@graph': [orgSchema(), websiteSchema(), ...schema] };
   const ga = gaEnabled()
@@ -140,6 +136,10 @@ ${site.bingVerification ? `<meta name="msvalidate.01" content="${esc(site.bingVe
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
+${article ? `<meta property="article:published_time" content="${article.published}">
+<meta property="article:modified_time" content="${article.modified}">
+<meta property="article:section" content="${esc(article.section)}">` : ''}
+<link rel="alternate" type="application/rss+xml" title="${esc(site.name)} Blog" href="${abs('/blog/rss.xml')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -170,7 +170,7 @@ ${ga}
 
 // ── Header ─────────────────────────────────────────────────────────────────
 const navLink = (href, label, path) =>
-  `<a href="${href}" class="relative whitespace-nowrap px-2 py-2 text-[14px] font-medium transition xl:px-3 xl:text-[15px] hover:text-brand-600 ${path === href ? 'text-navy-900 after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-px after:bg-accent-500' : 'text-navy-700'}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`;
+  `<a href="${href}" class="relative whitespace-nowrap px-2 py-2 text-[14px] font-medium transition xl:px-3 xl:text-[15px] hover:text-brand-600 ${(path === href || (href === '/blog/' && path.startsWith('/blog/'))) ? 'text-navy-900 after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-px after:bg-accent-500' : 'text-navy-700'}"${(path === href || (href === '/blog/' && path.startsWith('/blog/'))) ? ' aria-current="page"' : ''}>${label}</a>`;
 
 export function header(path) {
   const svcMenu = services.map((s) => `<a href="/services/${s.slug}/" class="group flex items-start gap-3.5 rounded-xl p-3.5 transition hover:bg-mist">${badge(s.icon, { size: 'sm' })}
@@ -207,10 +207,11 @@ export function header(path) {
         </div>
       </div>
       ${navLink('/data-security/', 'Data security', path)}
+      ${navLink('/blog/', 'Blog', path)}
       ${navLink('/contact/', 'Contact', path)}
     </nav>
     <div class="flex items-center gap-3">
-      <a href="/contact/" data-track="header_cta" class="btn-primary hidden whitespace-nowrap !py-3 sm:inline-flex lg:!px-4 xl:!px-6">Book a consultation</a>
+      <a href="/contact/" data-track="header_cta" class="btn-primary hidden whitespace-nowrap !py-3 sm:inline-flex lg:hidden xl:inline-flex xl:!px-6">Book a consultation</a>
       <button type="button" @click="navOpen=true" class="grid h-11 w-11 place-items-center rounded-lg border border-line text-navy-900 lg:hidden" aria-label="Open menu" :aria-expanded="navOpen">${icon('menu')}</button>
     </div>
   </div>
@@ -242,6 +243,7 @@ export function header(path) {
         </div>
       </div>
       <a href="/data-security/" class="block py-3.5">Data security</a>
+      <a href="/blog/" class="block py-3.5">Blog</a>
       <a href="/contact/" class="block py-3.5">Contact</a>
     </nav>
     <div class="space-y-3 border-t border-line p-5">
@@ -269,12 +271,12 @@ export function footer() {
       <p class="mt-6 max-w-xs text-[15px] leading-relaxed">Remote business support for multinational companies. Established in India in ${site.foundingYear} in collaboration with Canadian business associates.</p>
       ${site.linkedin || site.whatsapp ? `<div class="mt-6 flex gap-3">
         ${site.linkedin ? `<a href="${site.linkedin}" rel="noopener" target="_blank" aria-label="AXION on LinkedIn" class="grid h-10 w-10 place-items-center rounded-lg border border-white/15 hover:border-white">${icon('linkedin', 'h-5 w-5')}</a>` : ''}
-        ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="WhatsApp AXION" class="grid h-10 w-10 place-items-center rounded-lg border border-white/15 hover:border-white">${icon('whatsapp', 'h-5 w-5')}</a>` : ''}
+        ${site.whatsapp ? `<div class="relative"><span class="fab-bloom bg-[#25D366]" aria-hidden="true"></span><span class="fab-bloom fab-bloom-late bg-[#25D366]" aria-hidden="true"></span><a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="WhatsApp AXION" class="grid h-10 w-10 place-items-center rounded-lg border border-white/15 hover:border-white">${icon('whatsapp', 'h-5 w-5')}</a>` : ''}
       </div>` : ''}
     </div>
     ${col('Services', services.map((s) => [`/services/${s.slug}/`, s.short]))}
     ${col('Where we work', countries.map((c) => [`/outsourcing/${c.slug}/`, c.name]))}
-    ${col('Company', [['/about/', 'About'], ['/industries/', 'Industries'], ['/industries/oil-and-gas/', 'Oil &amp; Gas'], ['/data-security/', 'Data security'], ['/contact/', 'Contact']])}
+    ${col('Company', [['/about/', 'About'], ['/industries/', 'Industries'], ['/industries/oil-and-gas/', 'Oil &amp; Gas'], ['/data-security/', 'Data security'], ['/blog/', 'Blog'], ['/contact/', 'Contact']])}
   </div>
   <div class="border-t border-white/10">
     <div class="container flex flex-col gap-3 py-6 text-[13px] text-navy-200/70 sm:flex-row sm:items-center sm:justify-between">
@@ -283,9 +285,9 @@ export function footer() {
     </div>
   </div>
 </footer>
-${site.phone || site.whatsapp ? `<div class="fixed bottom-5 right-4 z-[60] flex flex-col gap-3 sm:bottom-6 sm:right-6">
-  ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="Chat with AXION on WhatsApp" title="WhatsApp us" class="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105 hover:bg-[#1ebe5b]"><svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 01-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 016.67 2.77 9.37 9.37 0 012.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0012.05.7C5.8.7.7 5.8.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.3 11.3 0 005.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a>` : ''}
-  ${site.phone ? `<a href="${telHref}" aria-label="Call AXION on ${site.phone}" title="Call ${site.phone}" class="grid h-14 w-14 place-items-center rounded-full bg-brand-600 text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105 hover:bg-brand-700">${icon('phone', 'h-6 w-6')}</a>` : ''}
+${site.phone || site.whatsapp ? `<div class="fixed bottom-[5.5rem] right-4 z-[60] flex flex-col gap-4 sm:bottom-24 sm:right-6">
+  ${site.whatsapp ? `<div class="relative"><span class="fab-bloom bg-[#25D366]" aria-hidden="true"></span><span class="fab-bloom fab-bloom-late bg-[#25D366]" aria-hidden="true"></span><a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="Chat with AXION on WhatsApp" title="WhatsApp us" class="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105 hover:bg-[#1ebe5b]"><svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 01-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.42 9.42 0 01-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 016.67 2.77 9.37 9.37 0 012.76 6.67c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0012.05.7C5.8.7.7 5.8.7 12.04c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.3 11.3 0 005.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a></div>` : ''}
+  ${site.phone ? `<div class="relative"><span class="fab-bloom fab-bloom-call bg-brand-600" aria-hidden="true"></span><span class="fab-bloom fab-bloom-call fab-bloom-late bg-brand-600" aria-hidden="true"></span><a href="${telHref}" aria-label="Call AXION on ${site.phone}" title="Call ${site.phone}" class="relative grid h-14 w-14 place-items-center rounded-full bg-brand-600 text-white shadow-lg ring-4 ring-white/70 transition hover:scale-105 hover:bg-brand-700">${icon('phone', 'h-6 w-6')}</a></div>` : ''}
 </div>` : ''}
 <div x-data="consent" x-cloak x-show="show" x-transition.opacity class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-md rounded-xl border border-line bg-white p-5 shadow-soft sm:inset-x-auto sm:left-6" role="dialog" aria-live="polite" aria-label="Cookie preferences">
   <p class="text-sm leading-relaxed text-muted">We use analytics cookies to understand how this site is used. <a href="/cookie-policy/" class="link">Cookie policy</a></p>

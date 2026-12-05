@@ -66,6 +66,27 @@
       };
     });
 
+    // ── Homepage hero slider: crossfade every 6s; pauses on hover, off-screen, hidden tab or reduced motion ──
+    window.Alpine.data('heroSlider', function (count) {
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return {
+        n: 0, paused: calm, visible: true, tx: 0, timer: null,
+        init: function () {
+          var self = this;
+          if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { self.visible = e[0].isIntersecting; }).observe(this.$el);
+          this.timer = setInterval(function () { if (!self.paused && self.visible && !document.hidden) self.next(); }, 6000);
+        },
+        go: function (i) {
+          this.n = (i + count) % count;
+          // Restart the timer so a manual change gets a full slide duration.
+          var self = this; clearInterval(this.timer);
+          this.timer = setInterval(function () { if (!self.paused && self.visible && !document.hidden) self.next(); }, 6000);
+        },
+        next: function () { this.n = (this.n + 1) % count; },
+        swipe: function (x) { var d = x - this.tx; if (Math.abs(d) > 40) this.go(this.n + (d < 0 ? 1 : -1)); },
+      };
+    });
+
     // ── Enquiry form ──
     window.Alpine.data('enquiryForm', function (opts) {
       return {
@@ -151,6 +172,29 @@
     if (reduce || !('IntersectionObserver' in window)) return;
     root.classList.add('js-motion');
 
+    // Wrap each word of a heading in a mask so words can rise in one after another.
+    // Only text nodes are touched, so inline markup (coloured spans, links) is kept.
+    function splitWords(el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n, i = 0;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var frag = document.createDocumentFragment();
+        t.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span'), inner = document.createElement('span');
+          w.className = 'wd'; inner.textContent = part; inner.style.setProperty('--i', i++);
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+      el.classList.add('split');
+    }
+    [].forEach.call(document.querySelectorAll('[data-split-now]'), function (h) {
+      splitWords(h);
+      setTimeout(function () { h.classList.add('in'); }, 60); // timer, not rAF: still fires if the tab starts in the background
+    });
+
     // 1) Tag what should reveal. Ancestors are tagged first, so nested items never double-animate.
     var main = document.getElementById('main');
     if (!main) return;
@@ -160,10 +204,16 @@
     sections.forEach(function (sec, si) {
       if (si === 0) return; // the banner has its own entrance
       [].forEach.call(sec.querySelectorAll(sel), function (el) {
-        if (el.closest('form') || el.closest('.reveal') || el.closest('[data-no-reveal]')) return;
+        if (el.closest('form') || el.closest('.reveal') || el.closest('.split') || el.closest('[data-no-reveal]')) return;
+        if (el.matches('h2, .h2')) { splitWords(el); items.push(el); return; }
         el.classList.add('reveal'); items.push(el);
       });
-      [].forEach.call(sec.querySelectorAll('.overflow-hidden > img, .overflow-hidden > picture'), function (im) { im.classList.add('reveal-img'); items.push(im); });
+      [].forEach.call(sec.querySelectorAll('.overflow-hidden > img, .overflow-hidden > picture'), function (im) {
+        im.classList.add('reveal-img'); items.push(im);
+        // The curtain is drawn by the frame, so the observed image itself is never clipped.
+        var f = im.parentElement; f.classList.add('curtain');
+        if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
+      });
     });
 
     // Stagger siblings that share a parent.
@@ -180,14 +230,22 @@
         if (!en.isIntersecting) return;
         var el = en.target; io.unobserve(el);
         el.classList.add('in');
+        if (el.classList.contains('reveal-img')) { el.parentElement.style.setProperty('--d', el.style.getPropertyValue('--d') || '0ms'); el.parentElement.classList.add('in'); }
         var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
         // Hand the element back to its own styles (hover transitions etc.) once it has arrived.
-        setTimeout(function () { el.classList.remove('reveal', 'reveal-img', 'in'); el.style.removeProperty('--d'); }, d + 1500);
+        if (el.classList.contains('split')) return; // words stay in their final place
+        setTimeout(function () {
+          el.classList.remove('reveal', 'reveal-img', 'in'); el.style.removeProperty('--d');
+          if (el.parentElement.classList.contains('curtain')) el.parentElement.classList.remove('curtain', 'in');
+        }, d + 1500);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < innerHeight * 0.92 && r.bottom > 0) { el.classList.remove('reveal', 'reveal-img'); return; }
+      if (r.top < innerHeight * 0.92 && r.bottom > 0) {
+        if (el.classList.contains('reveal-img')) el.parentElement.classList.remove('curtain');
+        el.classList.remove('reveal', 'reveal-img', 'split'); return;
+      }
       io.observe(el);
     });
 
@@ -214,6 +272,26 @@
           el.style.transform = 'perspective(900px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
         });
         el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+      });
+
+      // 5) Cursor spotlight: a soft glow follows the pointer across cards.
+      [].forEach.call(document.querySelectorAll('#main .grid > *'), function (el) {
+        var cs = getComputedStyle(el);
+        if (cs.overflow !== 'hidden' || parseFloat(cs.borderTopLeftRadius) < 8) return;
+        el.classList.add('spot');
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // 6) Magnetic call-to-action buttons: they lean slightly towards the pointer.
+      [].forEach.call(document.querySelectorAll('#main .btn-accent, #main .btn-primary, #main .btn-white'), function (b) {
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px';
+        });
+        b.addEventListener('pointerleave', function () { b.style.translate = ''; });
       });
     }
   });

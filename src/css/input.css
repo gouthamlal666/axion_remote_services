@@ -42,6 +42,8 @@
   .prose-axion h2 { @apply mb-3 mt-10 text-2xl; }
   .prose-axion h3 { @apply mb-2 mt-6 text-xl; }
   .prose-axion ul { @apply mb-4 list-disc space-y-1 pl-5 text-muted; }
+  .prose-axion ol { @apply mb-4 list-decimal space-y-1 pl-5 text-muted; }
+  .prose-axion li strong, .prose-axion p strong { @apply font-semibold text-navy-900; }
   .prose-axion a { @apply font-semibold text-brand-600 underline underline-offset-4; }
 }
 
@@ -50,7 +52,41 @@
   .js-motion .reveal:not(.in) { opacity: 0; transform: translate3d(0, 34px, 0); }
   .js-motion .reveal { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
   .js-motion .reveal-img:not(.in) { transform: scale(1.14); filter: saturate(.6); }
-  .js-motion .reveal-img { transition: transform 1.6s cubic-bezier(.2,.7,.2,1), filter 1.6s ease; }
+  .js-motion .reveal-img { transition: transform 1.6s cubic-bezier(.2,.7,.2,1), filter 1.6s ease; transition-delay: var(--d, 0ms); }
+  /* Curtain wipe: a cover on the photo's frame slides away upward. */
+  .js-motion .curtain::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #e9eff6; transform-origin: 50% 0; transition: transform 1.15s cubic-bezier(.7,0,.2,1); transition-delay: var(--d, 0ms); }
+  .js-motion .curtain.in::after { transform: scaleY(0); }
+
+  /* Headings: words rise out of a mask, one after another. */
+  .split .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .split .wd > span { display: inline-block; transform: translate3d(0, 105%, 0) rotate(4deg); opacity: 0; transition: transform .9s cubic-bezier(.2,.75,.2,1), opacity .6s ease; transition-delay: calc(var(--i, 0) * 45ms + var(--d, 0ms)); }
+  .split.in .wd > span { transform: none; opacity: 1; }
+
+  /* Photos drift gently inside their frames as the page scrolls (browsers with scroll-driven animations). */
+  @supports (animation-timeline: view()) {
+    .js-motion #main .overflow-hidden > img { animation: frame-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes frame-drift { from { scale: 1.1; translate: 0 -3.5%; } to { scale: 1.1; translate: 0 3.5%; } }
+  }
+
+  /* Cursor spotlight on cards. */
+  .spot { position: relative; }
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(74,165,240,.16), transparent 60%); }
+  .spot:hover::before { opacity: 1; }
+  #main .btn-accent, #main .btn-primary, #main .btn-white { transition-property: color, background-color, border-color, box-shadow, translate, transform; transition-duration: .35s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+
+  /* Homepage hero slider. */
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-slide.is-active { opacity: 1; z-index: 1; }
+  .hero-slide img { transform: scale(1.14); transition: transform 7.5s cubic-bezier(.2,.6,.3,1); }
+  .hero-slide.is-active img { transform: scale(1.02); }
+  .hero-cap { display: none; }
+  .hero-cap.is-active { display: inline; animation: cap-in .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-dot { position: relative; height: 6px; width: 14px; overflow: hidden; border-radius: 9999px; background: rgba(255,255,255,.45); transition: width .4s ease; }
+  .hero-dot.is-active { width: 36px; }
+  .hero-dot > span { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: #fff; border-radius: inherit; }
+  .hero-dot.is-active > span { animation: dot-fill 6s linear forwards; }
+  .hero-dot.is-paused > span { animation-play-state: paused; }
+  .hero-frame { animation: frame-in 1.3s cubic-bezier(.7,0,.2,1) .15s both; }
 
   .scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #0b85eb, #4aa5f0 60%, #b0d8fa); pointer-events: none; }
   .to-top { @apply fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-navy-900 text-white shadow-lift transition duration-300 hover:-translate-y-1 hover:bg-brand-600; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
@@ -69,9 +105,17 @@
   .marquee-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
 
+  .fab-bloom { position: absolute; inset: 0; border-radius: 9999px; pointer-events: none; animation: bloom 2.6s cubic-bezier(.2,.6,.35,1) infinite; }
+  .fab-bloom-late { animation-delay: 1.3s; }
+  .fab-bloom-call { animation-delay: .65s; }
+  .fab-bloom-call.fab-bloom-late { animation-delay: 1.95s; }
   .float-slow { animation: float 6s ease-in-out infinite; }
   .float-slower { animation: float 7.5s ease-in-out -2s infinite; }
   [data-tilt] { transition: transform .4s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; will-change: transform; }
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes cap-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dot-fill { to { transform: scaleX(1); } }
+@keyframes frame-in { from { clip-path: inset(0 0 100% 0 round 26px); } to { clip-path: inset(0 0 0 0 round 26px); } }
+@keyframes bloom { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(1.75); opacity: 0; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
