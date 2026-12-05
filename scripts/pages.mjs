@@ -69,7 +69,10 @@ export function home() {
         </div>
         <div class="absolute left-3 top-2 z-10 flex items-center gap-3 sm:left-4 sm:top-3">
           <div class="flex gap-0.5">${HERO_SLIDES.map((_, i) => `<button type="button" @click="go(${i})" class="hero-dot ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i}, 'is-paused': paused }" aria-label="Show slide ${i + 1}"><span></span></button>`).join('')}</div>
-        
+        </div>
+        <div class="absolute bottom-3 right-3 z-10 flex gap-2 sm:bottom-4 sm:right-4">
+          <button type="button" @click="go(n - 1)" aria-label="Previous slide" class="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-navy-900 shadow-lg ring-1 ring-black/5 backdrop-blur transition hover:bg-white hover:scale-105 sm:h-11 sm:w-11">${icon('arrow', 'h-4 w-4 rotate-180')}</button>
+          <button type="button" @click="go(n + 1)" aria-label="Next slide" class="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-navy-900 shadow-lg ring-1 ring-black/5 backdrop-blur transition hover:bg-white hover:scale-105 sm:h-11 sm:w-11">${icon('arrow', 'h-4 w-4')}</button>
         </div>
       </div>
     </div>
