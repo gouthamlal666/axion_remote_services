@@ -46,22 +46,23 @@ export function home() {
   const pill = '!rounded-full !px-7';
   const body = `
 <!-- HERO: split layout, photo with two floating notes -->
-<section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-mist">
-  <div class="pointer-events-none absolute -right-40 -top-48 h-[460px] w-[460px] rounded-full border border-brand-200/70 shadow-[0_0_0_48px_rgba(216,236,253,.35),0_0_0_100px_rgba(216,236,253,.2)]" aria-hidden="true"></div>
+<section class="relative isolate overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white">
+  <div class="pointer-events-none absolute -left-40 bottom-[-30%] -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(143,176,220,.22),transparent_65%)]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-40 -top-48 -z-10 h-[460px] w-[460px] rounded-full border border-white/10 shadow-[0_0_0_48px_rgba(255,255,255,.035),0_0_0_100px_rgba(255,255,255,.02)]" aria-hidden="true"></div>
   <div class="container relative grid items-center gap-8 py-8 sm:gap-12 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-24">
     <div>
-      <div class="animate-rise">${eyebrow('Your global business support partner')}</div>
-      <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem]">Your trusted partner for <span class="text-brand-600">global remote business support</span></h1>
-      <p class="animate-rise mt-5 text-[17px] font-semibold text-brand-600 [animation-delay:200ms]">${site.slogan}</p>
-      <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-muted [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Oil &amp; gas drafting and documentation, engineering drawings, accounts, data, medical coding and administration, handled by a skilled team in India.</p>
+      <div class="animate-rise">${eyebrow('Your global business support partner', true)}</div>
+      <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem] !text-white">Your trusted partner for <span class="text-brand-400">global remote business support</span></h1>
+      <p class="animate-rise mt-5 text-[17px] font-semibold text-brand-200 [animation-delay:200ms]">${site.slogan}</p>
+      <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-navy-100 [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Oil &amp; gas drafting and documentation, engineering drawings, accounts, data, medical coding and administration, handled by a skilled team in India.</p>
       <div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
-        <a href="/contact/" data-track="home_hero_primary" class="btn-accent ${pill}">Talk to an expert ${icon('arrow', 'h-4 w-4')}</a>
-        <a href="#services" data-track="home_hero_secondary" class="btn-light ${pill}">Explore our services</a>
+        <a href="/contact/" data-track="home_hero_primary" class="btn-white ${pill}">Talk to an expert ${icon('arrow', 'h-4 w-4')}</a>
+        <a href="#services" data-track="home_hero_secondary" class="btn-ghost-light ${pill}">Explore our services</a>
       </div>
-      <p class="animate-rise mt-8 flex flex-wrap items-center gap-x-3 [animation-delay:440ms] gap-y-2 text-[14px] text-muted">${['droplet', 'drafting', 'calculator', 'database', 'medical'].map((i) => `<span class="grid h-8 w-8 place-items-center rounded-full bg-white text-navy-900 shadow-sm ring-1 ring-line">${icon(i, 'h-4 w-4')}</span>`).join('')}<span class="ml-1">Oil &amp; gas, engineering, accounting, data and administration</span></p>
+      <p class="animate-rise mt-8 flex flex-wrap items-center gap-x-3 [animation-delay:440ms] gap-y-2 text-[14px] text-navy-200">${['droplet', 'drafting', 'calculator', 'database', 'medical'].map((i) => `<span class="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20">${icon(i, 'h-4 w-4')}</span>`).join('')}<span class="ml-1">Oil &amp; gas, engineering, accounting, data and administration</span></p>
     </div>
     <div class="animate-rise relative order-first [animation-delay:250ms] lg:order-none">
-      <div data-tilt class="hero-frame relative overflow-hidden rounded-[20px] border-[5px] sm:rounded-[26px] sm:border-[8px] border-white bg-navy-900 shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]" x-data="heroSlider(${HERO_SLIDES.length})" @mouseenter="paused=true" @mouseleave="paused=false" @touchstart.passive="tx=$event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)" role="region" aria-roledescription="carousel" aria-label="Highlights">
+      <div data-tilt class="hero-frame relative overflow-hidden rounded-[20px] border-[5px] sm:rounded-[26px] sm:border-[8px] border-white/90 bg-navy-900 shadow-[0_28px_70px_-20px_rgba(0,0,0,.6)]" x-data="heroSlider(${HERO_SLIDES.length})" @mouseenter="paused=true" @mouseleave="paused=false" @touchstart.passive="tx=$event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)" role="region" aria-roledescription="carousel" aria-label="Highlights">
         <div class="relative aspect-[4/3] sm:aspect-[5/4]">
           ${HERO_SLIDES.map(([im, alt], i) => `<div class="hero-slide ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i} }" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true" :aria-hidden="n !== ' + i + '"' : ':aria-hidden="n !== 0"'}>${pic(im, alt, 'h-full w-full object-cover', i === 0 ? { eager: true } : {})}</div>`).join('')}
           <span class="pointer-events-none absolute inset-x-0 top-0 z-[2] h-1/3 bg-gradient-to-b from-navy-950/55 to-transparent" aria-hidden="true"></span>
@@ -76,7 +77,7 @@ export function home() {
 </section>
 
 <!-- FACTS BAR: real figures only -->
-<section class="bg-navy-900 text-white">
+<section class="border-t border-white/10 bg-navy-950 text-white">
   <div class="container grid grid-cols-2 gap-y-6 py-7 lg:grid-cols-4">
     ${[[site.foundingYear, 'Established in India'], ['6', 'Service lines under one roof'], ['9', 'International markets supported'], ['8', 'Industries we work with']].map(([n, t], i) => `<div class="flex items-center gap-4 px-2 lg:px-6 ${i ? 'lg:border-l lg:border-white/15' : ''}"><b class="text-[1.7rem] font-semibold tabular-nums text-brand-200" data-count="${n}" data-from="${n > 1000 ? 2000 : 0}">${n}</b><span class="text-[13px] leading-snug text-navy-100">${t}</span></div>`).join('')}
   </div>
