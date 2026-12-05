@@ -27,16 +27,16 @@ const serviceSchema = (s, extra = {}) => ({
 const webPage = (path, name, description, type = 'WebPage') => ({ '@type': type, '@id': abs(path) + '#webpage', url: abs(path), name, description, isPartOf: { '@id': abs('/#website') }, about: { '@id': orgId }, inLanguage: 'en' });
 
 // ═══════════════════════════ HOME ═══════════════════════════
-// Hero slider: [image, alt text, caption]. Change or reorder slides here.
+// Hero slider: [image, alt text]. Change or reorder slides here.
 const HERO_SLIDES = [
-  ['hero-team', 'An AXION remote professional working with a client team', 'Remote teams that work like your own'],
-  ['oil-gas-offshore', 'An offshore oil and gas production platform at sea', 'Oil &amp; gas · our priority sector'],
-  ['cad-drafting', 'CAD drawings being prepared on a monitor', 'Engineering drawings &amp; CAD drafting'],
+  ['hero-team', 'An AXION remote professional working with a client team'],
+  ['oil-gas-offshore', 'An offshore oil and gas production platform at sea'],
+  ['cad-drafting', 'CAD drawings being prepared on a monitor'],
 ];
 export function home() {
   const path = '/';
   const title = 'AXION Remote Services | Global Remote Business Outsourcing';
-  const description = 'Reliable, cost-effective remote support: CAD drafting, bookkeeping, data entry, medical coding, BPO & admin for the USA, Canada, UK, Australia and more.';
+  const description = 'Remote CAD drafting, bookkeeping, data entry, medical coding, BPO & admin, with oil & gas as our priority sector. Serving the USA, Canada, UK and more.';
   const med = svcBySlug('medical-coding-services');
   const bpo = svcBySlug('business-process-outsourcing');
   const INDI = ['industry-energy', 'industry-banking', 'industry-insolvency', 'industry-finance', 'engineering-designs', 'industry-engineering', 'healthcare-documentation', 'industry-professional'];
@@ -48,32 +48,29 @@ export function home() {
 <!-- HERO: split layout, photo with two floating notes -->
 <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-mist">
   <div class="pointer-events-none absolute -right-40 -top-48 h-[460px] w-[460px] rounded-full border border-brand-200/70 shadow-[0_0_0_48px_rgba(216,236,253,.35),0_0_0_100px_rgba(216,236,253,.2)]" aria-hidden="true"></div>
-  <div class="container relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+  <div class="container relative grid items-center gap-8 py-8 sm:gap-12 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-24">
     <div>
       <div class="animate-rise">${eyebrow('Your global business support partner')}</div>
       <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem]">Your trusted partner for <span class="text-brand-600">global remote business support</span></h1>
       <p class="animate-rise mt-5 text-[17px] font-semibold text-brand-600 [animation-delay:200ms]">${site.slogan}</p>
-      <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-muted [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Engineering drawings, accounts, data, medical coding and administration, handled by a skilled team in India.</p>
+      <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-muted [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Engineering drawings, accounts, data, medical coding and administration for oil &amp; gas and other industries, handled by a skilled team in India.</p>
       <div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
         <a href="/contact/" data-track="home_hero_primary" class="btn-accent ${pill}">Talk to an expert ${icon('arrow', 'h-4 w-4')}</a>
         <a href="#services" data-track="home_hero_secondary" class="btn-light ${pill}">Explore our services</a>
       </div>
       <p class="animate-rise mt-8 flex flex-wrap items-center gap-x-3 [animation-delay:440ms] gap-y-2 text-[14px] text-muted">${['drafting', 'calculator', 'database', 'medical'].map((i) => `<span class="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-600 shadow-sm ring-1 ring-line">${icon(i, 'h-4 w-4')}</span>`).join('')}<span class="ml-1">Engineering, accounting, data and administration</span></p>
     </div>
-    <div class="animate-rise relative pb-8 pl-2 pr-2 [animation-delay:250ms] sm:pl-6 sm:pr-6">
-      <div data-tilt class="hero-frame relative overflow-hidden rounded-[26px] border-[8px] border-white bg-navy-900 shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]" x-data="heroSlider(${HERO_SLIDES.length})" @mouseenter="paused=true" @mouseleave="paused=false" @touchstart.passive="tx=$event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)" role="region" aria-roledescription="carousel" aria-label="Highlights">
-        <div class="relative aspect-[5/4]">
+    <div class="animate-rise relative order-first [animation-delay:250ms] lg:order-none">
+      <div data-tilt class="hero-frame relative overflow-hidden rounded-[20px] border-[5px] sm:rounded-[26px] sm:border-[8px] border-white bg-navy-900 shadow-[0_28px_70px_-20px_rgba(1,31,68,.35)]" x-data="heroSlider(${HERO_SLIDES.length})" @mouseenter="paused=true" @mouseleave="paused=false" @touchstart.passive="tx=$event.touches[0].clientX" @touchend="swipe($event.changedTouches[0].clientX)" role="region" aria-roledescription="carousel" aria-label="Highlights">
+        <div class="relative aspect-[4/3] sm:aspect-[5/4]">
           ${HERO_SLIDES.map(([im, alt], i) => `<div class="hero-slide ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i} }" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}" ${i ? 'aria-hidden="true" :aria-hidden="n !== ' + i + '"' : ':aria-hidden="n !== 0"'}>${pic(im, alt, 'h-full w-full object-cover', i === 0 ? { eager: true } : {})}</div>`).join('')}
           <span class="pointer-events-none absolute inset-x-0 top-0 z-[2] h-1/3 bg-gradient-to-b from-navy-950/55 to-transparent" aria-hidden="true"></span>
         </div>
-        <div class="absolute left-5 top-5 z-10 flex items-center gap-3">
-          <div class="flex gap-1.5">${HERO_SLIDES.map((_, i) => `<button type="button" @click="go(${i})" class="hero-dot ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i}, 'is-paused': paused }" aria-label="Show slide ${i + 1}"><span></span></button>`).join('')}</div>
+        <div class="absolute left-3 top-2 z-10 flex items-center gap-3 sm:left-4 sm:top-3">
+          <div class="flex gap-0.5">${HERO_SLIDES.map((_, i) => `<button type="button" @click="go(${i})" class="hero-dot ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i}, 'is-paused': paused }" aria-label="Show slide ${i + 1}"><span></span></button>`).join('')}</div>
         
-          <p class="sr-only" aria-live="polite">${HERO_SLIDES.map(([, , cap], i) => `<span class="hero-cap ${i === 0 ? 'is-active' : ''}" :class="{ 'is-active': n === ${i} }">${cap}</span>`).join('')}</p>
         </div>
       </div>
-      <div class="float-slow absolute -left-1 bottom-0 z-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-[0_18px_45px_-15px_rgba(1,31,68,.3)] sm:-left-4">${badge('target', { size: 'sm' })}<span><strong class="block text-[14px] text-navy-900">Quality-led delivery</strong><span class="text-[12px] text-muted">Agreed checks on every task</span></span></div>
-      <div class="float-slower absolute right-0 top-8 z-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-[0_18px_45px_-15px_rgba(1,31,68,.3)] sm:-right-2">${badge('trending', { size: 'sm' })}<span><strong class="block text-[14px] text-navy-900">Built to scale</strong><span class="text-[12px] text-muted">One specialist or a full team</span></span></div>
     </div>
   </div>
 </section>
@@ -242,7 +239,7 @@ export function home() {
   <div class="container">
     ${head('Why choose AXION', 'A dependable extension of your business', 'International business understanding, combined with flexible remote delivery, so essential work is handled with confidence.')}
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      ${whyChoose.map(([t, d, ic]) => `<article class="group rounded-[18px] border border-line border-t-[3px] border-t-brand-500 bg-white p-7 shadow-[0_10px_28px_-16px_rgba(1,31,68,.15)]">${badge(ic)}<h3 class="mt-5 text-[1.1rem]">${t}</h3><p class="mt-2 text-[14px] leading-relaxed text-muted">${d}</p></article>`).join('')}
+      ${whyChoose.map(([t, d, ic]) => `<article class="group rounded-[18px] border border-line bg-white p-7 shadow-[0_10px_28px_-16px_rgba(1,31,68,.15)]">${badge(ic)}<h3 class="mt-5 text-[1.1rem]">${t}</h3><p class="mt-2 text-[14px] leading-relaxed text-muted">${d}</p></article>`).join('')}
     </div>
   </div>
 </section>
@@ -292,11 +289,11 @@ ${faqBlock(homeFaqs, { photo: '' })}
 <!-- CONTACT: pitch panel + form -->
 <section id="enquiry" class="bg-gradient-to-br from-brand-50 via-white to-mist py-20 sm:py-24">
   <div class="container grid gap-6 lg:grid-cols-12">
-    <div class="flex flex-col justify-center rounded-[22px] bg-gradient-to-br from-navy-800 to-brand-600 p-8 text-white sm:p-11 lg:col-span-5">
+    <div class="flex flex-col justify-center rounded-[22px] bg-gradient-to-br from-navy-800 to-brand-600 p-5 text-white sm:p-11 lg:col-span-5">
       ${eyebrow('Ready to get started?', true)}
       <h2 class="h2 !text-white">Make space for the work that moves you forward.</h2>
       <p class="mt-5 text-[16px] leading-[1.8] text-navy-100">Tell us where your team needs support. We’ll come back with a practical service approach around your goals, processes and workload.</p>
-      <a href="mailto:${site.email}" class="mt-8 inline-flex w-max max-w-full items-center gap-3 rounded-full bg-white px-6 py-3.5 text-[14px] font-semibold text-navy-900 transition hover:bg-brand-50">${icon('mail', 'h-4 w-4 text-brand-600')} ${site.email}</a>
+      <a href="mailto:${site.email}" class="mt-8 inline-flex max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-3.5 text-[13px] [overflow-wrap:anywhere] sm:gap-3 sm:px-6 sm:text-[14px] font-semibold text-navy-900 transition hover:bg-brand-50">${icon('mail', 'h-4 w-4 text-brand-600')} ${site.email}</a>
       <dl class="mt-10 space-y-4 border-t border-white/25 pt-7">${[['Response time', 'Within one business day', 'clock'], ['First conversation', 'Free and without obligation', 'handshake'], ['Confidentiality', 'Respected from the first email', 'lock']].map(([t, d, ic]) => `<div class="flex items-center gap-4">${badge(ic, { dark: true, size: 'sm' })}<div><dt class="text-[13px] text-navy-100">${t}</dt><dd class="font-semibold">${d}</dd></div></div>`).join('')}</dl>
     </div>
     <div class="rounded-[22px] border-b-2 border-brand-500 bg-white p-6 shadow-[0_18px_50px_-20px_rgba(1,31,68,.25)] sm:p-10 lg:col-span-7">
@@ -324,6 +321,7 @@ ${pageHero({ eyebrow: 'About us', h1: 'Dependable remote support for internation
       <p class="!mt-5">AXION Remote Services is a professional remote business support and outsourcing service provider, delivering a wide range of administrative, technical, engineering, and business process solutions to multinational companies across various industries.</p>
       <p>Established in India in 2021 in collaboration with Canadian business associates, AXION Remote Services was founded with a vision to provide international businesses with dependable, cost-effective, and high-quality remote operational support.</p>
       <p>Building on extensive international industry experience and a strong understanding of global business requirements, we support organisations by managing essential business functions remotely, enabling them to improve operational efficiency, optimise costs, and focus on their core business activities.</p>
+      <p>Oil &amp; gas is our priority sector: we support operators, oilfield service companies and EPC contractors with drafting, documentation, field data and accounting. <a href="/industries/oil-and-gas/">See our oil &amp; gas support</a>.</p>
       <p>Our clients and target industries include oilfield and energy companies, banking institutions, insolvency firms, insurance companies, engineering organisations, and other multinational businesses.</p>
     </div>
     <div class="space-y-5">
@@ -378,6 +376,16 @@ ${contactSection({ source: 'services_index' })}`;
 
 // ═══════════════════════════ SERVICE DETAIL ═══════════════════════════
 const SECOND_IMG = { 'cad-drafting': 'engineering-designs', 'data-analyst': 'operations-team', accounting: 'industry-finance', 'medical-coding': 'healthcare-documentation', 'bpo-support': 'office-collab', 'operations-team': 'about-collaboration' };
+// Oil & gas callout for the services that feed into the oil & gas offer.
+function ogFor(slug) {
+  const area = oilGas.areas.find((a) => a[3] === slug);
+  if (!area) return '';
+  return `<a href="${oilGas.path}" class="group block overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-soft">
+        ${pic('oil-gas-refinery', 'Refinery storage tanks and process units', 'aspect-[16/9] w-full object-cover')}
+        <div class="p-7"><span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-600">Priority sector · Oil &amp; Gas</span><h2 class="mt-2 text-xl">${area[1]} for oil &amp; gas</h2><p class="mt-2 text-sm leading-relaxed text-muted">${area[2]}</p><span class="link mt-4 inline-flex items-center gap-1.5 text-sm">Explore oil &amp; gas support ${icon('arrow', 'h-4 w-4')}</span></div>
+      </a>`;
+}
+
 export function servicePage(s) {
   const path = `/services/${s.slug}/`;
   const crumbs = [['Home', '/'], ['Services', '/services/'], [s.short, path]];
@@ -406,6 +414,7 @@ ${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image
         <h2 class="text-xl font-semibold !text-white">Who we support</h2>
         <ul class="mt-4 space-y-3">${s.who.map((w) => `<li class="flex items-start gap-3 text-[15px] text-navy-100/90"><span class="mt-0.5 text-brand-200">${icon('check', 'h-5 w-5')}</span>${w}</li>`).join('')}</ul>
       </div></div>
+      ${ogFor(s.slug)}
       <div class="rounded-2xl border border-line p-7">
         <h2 class="text-xl font-semibold">Other services</h2>
         <ul class="mt-2">${services.filter((x) => x.slug !== s.slug).map((x) => `<li><a href="/services/${x.slug}/" class="flex items-center justify-between border-b border-line py-3 text-[15px] font-medium text-navy-900 hover:text-brand-600">${x.short} ${icon('arrow', 'h-4 w-4')}</a></li>`).join('')}</ul>

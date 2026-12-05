@@ -87,7 +87,7 @@ export const services = [
       ['Database Updating', 'Keeping CRM, ERP and internal databases current and clean.'],
       ['Administrative Back-Office Support', 'Ongoing support for routine back-office tasks and workflows.'],
     ],
-    who: ['Banks and financial institutions', 'Insurance companies', 'Insolvency and restructuring firms', 'Healthcare providers', 'Growing professional services firms'],
+    who: ['Oil & gas operators and oilfield service companies', 'Banks and financial institutions', 'Insurance companies', 'Insolvency and restructuring firms', 'Healthcare providers', 'Growing professional services firms'],
     benefits: [
       ['Accuracy first', 'Defined checking steps help maintain consistent, reliable data quality.'],
       ['Scale with volume', 'Increase or reduce support as workloads change through the year.'],
@@ -121,7 +121,7 @@ export const services = [
       ['Accounting Administration', 'Filing, document requests and general finance administration.'],
       ['Routine Financial Reporting Support', 'Preparation of routine reports and schedules for your review.'],
     ],
-    who: ['Small and mid-sized businesses', 'Accounting and bookkeeping firms', 'Insolvency practitioners', 'Banking and financial services teams', 'Multinational shared-service teams'],
+    who: ['Oil & gas and oilfield service companies', 'Small and mid-sized businesses', 'Accounting and bookkeeping firms', 'Insolvency practitioners', 'Banking and financial services teams', 'Multinational shared-service teams'],
     benefits: [
       ['Lower operating costs', 'Access skilled bookkeeping support at a lower cost than local hiring.'],
       ['Up-to-date books', 'Regular processing and reconciliations keep your numbers current.'],
@@ -186,7 +186,7 @@ export const services = [
       ['Process Coordination', 'Coordinating handoffs, follow-ups and status updates across teams.'],
       ['Customised Back-Office Solutions', 'A support model designed around your specific workflow.'],
     ],
-    who: ['Multinational businesses', 'Banking and insurance operations', 'Insolvency and restructuring firms', 'Energy and oilfield service companies', 'Professional services firms'],
+    who: ['Oil & gas and oilfield service companies', 'Multinational businesses', 'Banking and insurance operations', 'Insolvency and restructuring firms', 'Professional services firms'],
     benefits: [
       ['Process-focused', 'Documented procedures and clear handoffs from day one.'],
       ['Cost-effective', 'Reduce operating costs while keeping control of quality.'],
@@ -219,7 +219,7 @@ export const services = [
       ['Business Support Administration', 'General business administration to keep operations running.'],
       ['General Operational Assistance', 'Flexible help with ad-hoc operational tasks.'],
     ],
-    who: ['Business owners and executives', 'Project and operations managers', 'Professional services firms', 'Growing SMEs', 'Multinational teams'],
+    who: ['Business owners and executives', 'Oil & gas project and operations teams', 'Project and operations managers', 'Professional services firms', 'Growing SMEs', 'Multinational teams'],
     benefits: [
       ['Reclaim your time', 'Hand off routine admin and focus on higher-value work.'],
       ['Reliable continuity', 'Documented processes keep tasks moving consistently.'],
@@ -303,7 +303,8 @@ export const security = [
 ];
 
 export const homeFaqs = [
-  ['What services does AXION Remote Services provide?', 'We provide CAD drafting & engineering services, data entry & back-office support, accounting & bookkeeping, medical coding, business process outsourcing (BPO) and remote administrative services.'],
+  ['What services does AXION Remote Services provide?', 'We provide CAD drafting & engineering services, data entry & back-office support, accounting & bookkeeping, medical coding, business process outsourcing (BPO) and remote administrative services. Oil & gas and oilfield services is our priority sector.'],
+  ['Do you work with oil and gas companies?', 'Yes. Oil & gas is our priority sector. We support operators, oilfield service companies and EPC contractors with CAD drafting and as-built updates, document control, field ticket and well data entry, contract accounting and back-office work.'],
   ['Which countries do you serve?', 'We support businesses worldwide, with a focus on the USA, Canada, the UK, Australia, New Zealand, Singapore, Germany, the Middle East and other European countries.'],
   ['Where is AXION Remote Services based?', 'AXION Remote Services was established in India in 2021 in collaboration with Canadian business associates, and delivers its services remotely to international clients.'],
   ['Can I hire a single remote professional or a full team?', 'Yes. Whether you need an individual remote professional, a dedicated team, or ongoing back-office support, we tailor the engagement to your workload and requirements.'],
@@ -350,7 +351,7 @@ export const countries = [
     intro: 'UK accountancy practices, insolvency practitioners, insurers and engineering firms partner with AXION Remote Services to manage essential back-office functions remotely. We help you control costs, clear backlogs and scale support up or down as caseloads change.',
     timezone: 'India is just 4.5–5.5 hours ahead of the UK, giving a full morning of same-day overlap for calls, reviews and quick turnarounds.',
     compliance: 'We align our data-handling with your UK GDPR obligations and the data-processing terms agreed in your contract, with access restricted to authorised personnel.',
-    focus: ['Insolvency and restructuring practices', 'Accountancy and bookkeeping firms', 'Insurance', 'Engineering and construction'],
+    focus: ['Oil & gas and North Sea energy', 'Insolvency and restructuring practices', 'Accountancy and bookkeeping firms', 'Insurance', 'Engineering and construction'],
     featured: ['accounting-bookkeeping-services', 'business-process-outsourcing', 'remote-administrative-services'],
   },
   {
@@ -363,7 +364,7 @@ export const countries = [
     intro: 'Australian businesses in construction, engineering, energy, finance and professional services use AXION Remote Services to add skilled capacity without the cost of local hiring. Our remote professionals integrate with your existing systems and processes.',
     timezone: 'India is 2.5–5.5 hours behind Australian time zones, so our working day overlaps comfortably with your afternoon for live collaboration.',
     compliance: 'We follow your information-security policies and contractual privacy requirements, including expectations arising from the Australian Privacy Principles.',
-    focus: ['Construction and infrastructure', 'Engineering and mining services', 'Accounting and bookkeeping firms', 'Insurance and financial services'],
+    focus: ['Construction and infrastructure', 'Oil & gas, LNG, mining and engineering services', 'Accounting and bookkeeping firms', 'Insurance and financial services'],
     featured: ['cad-drafting-engineering-services', 'accounting-bookkeeping-services', 'remote-administrative-services'],
   },
   {
@@ -389,7 +390,7 @@ export const countries = [
     intro: 'Singapore is home to regional headquarters for banking, insurance, energy and engineering businesses. AXION Remote Services supports these teams with scalable back-office, accounting, data and drafting support that frees regional staff for higher-value work.',
     timezone: 'India is only 2.5 hours behind Singapore, so we work almost entirely within your business day.',
     compliance: 'We follow your information-security policies and contractual data-protection requirements, including expectations arising from Singapore’s PDPA.',
-    focus: ['Banking and financial services', 'Insurance', 'Energy, marine and offshore', 'Engineering and infrastructure'],
+    focus: ['Banking and financial services', 'Insurance', 'Oil & gas, marine and offshore', 'Engineering and infrastructure'],
     featured: ['business-process-outsourcing', 'accounting-bookkeeping-services', 'data-entry-back-office-support'],
   },
   {
@@ -402,7 +403,7 @@ export const countries = [
     intro: 'Germany’s engineering, manufacturing and industrial companies face growing demand for skilled technical and administrative capacity. AXION Remote Services provides English-language CAD drafting, engineering documentation and back-office support that integrates with your existing teams.',
     timezone: 'India is 3.5–4.5 hours ahead of Germany, giving a strong overlap across your morning and early afternoon.',
     compliance: 'We align our data handling with your GDPR (DSGVO) obligations and the data-processing agreement terms set in your contract.',
-    focus: ['Mechanical and industrial engineering', 'Construction and infrastructure', 'Energy', 'Corporate and shared-service teams'],
+    focus: ['Mechanical and industrial engineering', 'Construction and infrastructure', 'Energy, oil & gas and process industries', 'Corporate and shared-service teams'],
     featured: ['cad-drafting-engineering-services', 'data-entry-back-office-support', 'business-process-outsourcing'],
   },
   {
@@ -428,7 +429,7 @@ export const countries = [
     intro: 'From Ireland and the Netherlands to the Nordics and Switzerland, European businesses use AXION Remote Services for English-language back-office, accounting, drafting and administrative support — helping them manage costs and access skilled capacity.',
     timezone: 'India is 3.5–5.5 hours ahead of most European time zones, giving several hours of same-day overlap.',
     compliance: 'We align our data handling with your GDPR obligations and the data-processing terms agreed in your contract.',
-    focus: ['Engineering and energy (including North Sea operators)', 'Banking, insurance and fintech', 'Insolvency and restructuring', 'Corporate shared-service teams'],
+    focus: ['Oil & gas, energy and engineering (including North Sea operators)', 'Banking, insurance and fintech', 'Insolvency and restructuring', 'Corporate shared-service teams'],
     featured: ['business-process-outsourcing', 'cad-drafting-engineering-services', 'accounting-bookkeeping-services'],
   },
 ];
