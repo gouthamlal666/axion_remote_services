@@ -7,17 +7,18 @@ export default {
     extend: {
       colors: {
         navy: { 50: '#eef2f8', 100: '#d6dfeb', 200: '#aebdd2', 700: '#17396a', 800: '#0a2a55', 900: '#011f44', 950: '#00142e' },
-        // Navy-led palette: accents use the logo navy family; 400 stays light for use on dark backgrounds.
-        brand: { 50: '#eef2f8', 100: '#d6dfeb', 200: '#aebdd2', 400: '#8fb0dc', 500: '#123a6b', 600: '#0b2f5e', 700: '#06244a' },
-        accent: { 500: '#123a6b' },
+        // Logo palette: navy wordmark + bright "orbit" blue + silver globe. 400 stays light for use on dark backgrounds.
+        brand: { 50: '#eef5fe', 100: '#dbe9fb', 200: '#b9d4f6', 400: '#7db3f3', 500: '#1a6fd6', 600: '#1559b3', 700: '#0f4590' },
+        accent: { 500: '#1a6fd6' },
+        silver: '#8b929c',
         mist: '#f3f5f8',
         line: '#dde2e8',
         ink: '#011f44',
         muted: '#5e6977',
       },
       fontFamily: {
-        sans: ['Poppins', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Poppins', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       borderRadius: { lg: '0.375rem', xl: '0.375rem', '2xl': '0.375rem', '3xl': '0.5rem' },
       boxShadow: {

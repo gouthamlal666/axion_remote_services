@@ -40,7 +40,7 @@ export function home() {
   const med = svcBySlug('medical-coding-services');
   const bpo = svcBySlug('business-process-outsourcing');
   const INDI = ['industry-energy', 'industry-banking', 'industry-insolvency', 'industry-finance', 'engineering-designs', 'industry-engineering', 'healthcare-documentation', 'industry-professional'];
-  const eyebrow = (t, light = false) => `<p class="mb-4 text-[13px] font-semibold tracking-[0.02em] ${light ? 'text-brand-200' : 'text-brand-600'}">${t}</p>`;
+  const eyebrow = (t, light = false) => `<p class="eyebrow !mb-4 !flex ${light ? '!text-brand-200 before:!bg-brand-400' : ''}">${t}</p>`;
   const head = (eb, h, p, light = false) => `<div class="mx-auto mb-12 max-w-3xl text-center lg:mb-14">${eyebrow(eb, light)}<h2 class="h2 ${light ? '!text-white' : ''}">${h}</h2>${p ? `<p class="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.8] ${light ? 'text-navy-200' : 'text-muted'}">${p}</p>` : ''}</div>`;
   const tick = (t, light = false) => `<li class="flex items-start gap-3 text-[15px] font-medium ${light ? 'text-white' : 'text-navy-900'}"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${light ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-600 ring-1 ring-brand-200'}">${icon('check', 'h-3 w-3')}</span><span>${t}</span></li>`;
   const pill = '!rounded-full !px-7';
@@ -52,7 +52,7 @@ export function home() {
   <div class="container relative grid items-center gap-8 py-8 sm:gap-12 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-24">
     <div>
       <div class="animate-rise">${eyebrow('Your global business support partner', true)}</div>
-      <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem] !text-white">Your trusted partner for <span class="text-brand-400">global remote business support</span></h1>
+      <h1 data-split-now class="max-w-[16ch] text-[2.3rem] leading-[1.1] sm:text-[3.2rem] lg:text-[3.6rem] !text-white">Your trusted partner for <span class="hl-light">global remote business support</span></h1>
       <p class="animate-rise mt-5 text-[17px] font-semibold text-brand-200 [animation-delay:200ms]">${site.slogan}</p>
       <p class="animate-rise mt-4 max-w-xl text-[17px] leading-[1.8] text-navy-100 [animation-delay:280ms]">Reliable, efficient and scalable remote solutions for businesses worldwide. Oil &amp; gas drafting and documentation, engineering drawings, accounts, data, medical coding and administration, handled by a skilled team in India.</p>
       <div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]">
@@ -105,7 +105,7 @@ export function home() {
     </div>
     <div>
       ${eyebrow('Oil &amp; Gas and oilfield services')}
-      <h2 class="h2">Remote support built for <span class="text-brand-600">oil &amp; gas operations</span></h2>
+      <h2 class="h2">Remote support built for <span class="hl">oil &amp; gas operations</span></h2>
       <p class="mt-5 text-[16px] leading-[1.8] text-muted">${oilGas.intro}</p>
       <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">${oilGas.areas.map(([, t]) => tick(t)).join('')}</ul>
       <div class="mt-9 flex flex-wrap gap-3">
@@ -143,7 +143,7 @@ export function home() {
   <div class="container">
     <div class="mx-auto mb-14 max-w-3xl text-center">
       ${eyebrow('Remote business support services')}
-      <h2 class="h2">A complete range of <span class="text-brand-600">remote services</span></h2>
+      <h2 class="h2">A complete range of <span class="hl">remote services</span></h2>
       <p class="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.8] text-muted">From oil &amp; gas drafting, CAD and engineering documentation to bookkeeping, medical coding, data entry, back-office operations and virtual administrative assistance, our support is shaped around your business requirements.</p>
       <ul class="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3 text-left">${['Support shaped around your workflow', 'Clear communication and defined processes', 'Quality-conscious delivery and review'].map((t) => tick(t)).join('')}</ul>
       <a href="/contact/" data-track="services_cta" class="btn-accent ${pill} mt-8">Discuss your requirements ${icon('arrow', 'h-4 w-4')}</a>
@@ -209,7 +209,7 @@ export function home() {
 <!-- INDUSTRIES: dark section, photo cards -->
 <section class="section relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800" id="industries">
   <div class="container relative">
-    ${head('Industry expertise', 'Remote support across <span class="text-brand-400">multiple industries</span>', 'Specialised operational support for oil and gas, banking, financial services, insolvency, insurance, engineering, construction, healthcare and other professional sectors.', true)}
+    ${head('Industry expertise', 'Remote support across <span class="hl-light">multiple industries</span>', 'Specialised operational support for oil and gas, banking, financial services, insolvency, insurance, engineering, construction, healthcare and other professional sectors.', true)}
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       ${industries.map((ind, i) => `<article class="group relative overflow-hidden rounded-[20px] border ${ind.priority ? 'border-brand-400/60 bg-white/[0.09]' : 'border-white/10 bg-white/[0.05]'} transition duration-300 hover:-translate-y-1.5 hover:border-brand-400/50">
         <div class="relative h-44 overflow-hidden">${pic(INDI[i], ind.name, 'h-full w-full object-cover transition duration-500 group-hover:scale-105')}<span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/70 to-transparent"></span>${ind.priority ? '<span class="absolute left-3 top-3 rounded-full bg-brand-500 px-3 py-1 text-[12px] font-semibold text-white">Priority sector</span>' : ''}</div>
