@@ -300,8 +300,8 @@ ${faqBlock(homeFaqs, { photo: '' })}
       <a href="mailto:${site.email}" class="mt-8 inline-flex max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-3.5 text-[13px] [overflow-wrap:anywhere] sm:gap-3 sm:px-6 sm:text-[14px] font-semibold text-navy-900 transition hover:bg-brand-50">${icon('mail', 'h-4 w-4 text-brand-600')} ${site.email}</a>
       <dl class="mt-10 space-y-4 border-t border-white/25 pt-7">${[['Response time', 'Within one business day', 'clock'], ['First conversation', 'Free and without obligation', 'handshake'], ['Confidentiality', 'Respected from the first email', 'lock']].map(([t, d, ic]) => `<div class="flex items-center gap-4">${badge(ic, { dark: true, size: 'sm' })}<div><dt class="text-[13px] text-navy-100">${t}</dt><dd class="font-semibold">${d}</dd></div></div>`).join('')}</dl>
     </div>
-    <div class="rounded-[22px] border-b-2 border-brand-500 bg-white p-6 shadow-[0_18px_50px_-20px_rgba(1,31,68,.25)] sm:p-10 lg:col-span-7">
-      <div class="mb-8 text-center"><p class="text-[13px] font-semibold text-brand-600">Let’s talk</p><h3 class="mt-2 text-[1.6rem]">Tell us about your requirements</h3><p class="mt-2 text-[14px] text-muted">Share a few details to start the conversation.</p></div>
+    <div class="form-card lg:col-span-7">
+      <div class="mb-5"><h3 class="text-[1.4rem]">Tell us about your requirements</h3><p class="mt-1 text-[14px] text-muted">Share a few details to start the conversation.</p></div>
       ${enquiryForm({ source: 'home' })}
     </div>
   </div>
@@ -367,7 +367,7 @@ ${pageHero({ eyebrow: 'Our services', h1: 'Remote services for every core busine
   <div class="container space-y-6">
     ${services.map((s, i) => `<article class="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
       <div class="overflow-hidden rounded-2xl ${i % 2 ? 'lg:order-2' : ''}">${img(s.img, s.imgAlt, 'aspect-[3/2] w-full object-cover')}</div>
-      <div>${badge(s.icon, { size: 'lg' })}<h2 class="mt-5 text-2xl sm:text-3xl"><a href="/services/${s.slug}/" class="hover:text-brand-600">${s.name}</a></h2><p class="mt-3 leading-relaxed text-muted">${s.intro.split('. ')[0]}.</p>
+      <div>${badge(s.icon, { size: 'lg' })}<h2 class="no-bar mt-5 text-2xl sm:text-3xl"><a href="/services/${s.slug}/" class="hover:text-brand-600">${s.name}</a></h2><p class="mt-3 leading-relaxed text-muted">${s.intro.split('. ')[0]}.</p>
       <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">${s.items.map(([n]) => check(n, '!text-sm')).join('')}</ul>
       <a href="/services/${s.slug}/" class="btn-primary mt-6">Learn more ${icon('arrow', 'h-4 w-4')}</a></div>
     </article>`).join('')}
@@ -386,16 +386,21 @@ function ogFor(slug) {
   if (!area) return '';
   return `<a href="${oilGas.path}" class="group block overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-soft">
         ${pic('oil-gas-refinery', 'Refinery storage tanks and process units', 'aspect-[16/9] w-full object-cover')}
-        <div class="p-7"><span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-600">Priority sector · Oil &amp; Gas</span><h2 class="mt-2 text-xl">${area[1]} for oil &amp; gas</h2><p class="mt-2 text-sm leading-relaxed text-muted">${area[2]}</p><span class="link mt-4 inline-flex items-center gap-1.5 text-sm">Explore oil &amp; gas support ${icon('arrow', 'h-4 w-4')}</span></div>
+        <div class="p-7"><span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-600">Priority sector · Oil &amp; Gas</span><h2 class="no-bar mt-2 text-xl">${area[1]} for oil &amp; gas</h2><p class="mt-2 text-sm leading-relaxed text-muted">${area[2]}</p><span class="link mt-4 inline-flex items-center gap-1.5 text-sm">Explore oil &amp; gas support ${icon('arrow', 'h-4 w-4')}</span></div>
       </a>`;
 }
 
+const CAP_ICONS = {
+  drafting: ['drafting', 'layers', 'building', 'clipboard'], database: ['database', 'clipboard', 'layers', 'eye'],
+  calculator: ['calculator', 'bank', 'trending', 'clipboard'], medical: ['medical', 'clipboard', 'shield', 'pulse'],
+  layers: ['users', 'layers', 'clipboard', 'sliders'], briefcase: ['briefcase', 'mail', 'clock', 'clipboard'],
+};
 export function servicePage(s) {
   const path = `/services/${s.slug}/`;
   const crumbs = [['Home', '/'], ['Services', '/services/'], [s.short, path]];
   const related = services.filter((x) => x.slug !== s.slug).slice(0, 3);
   const body = `
-${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image: s.img, imageAlt: s.imgAlt })}
+${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image: s.img, imageAlt: s.imgAlt, cta: ['#enquiry', 'Get a free proposal'] })}
 <section class="section">
   <div class="container grid gap-12 lg:grid-cols-[1.25fr_.75fr]">
     <div>
@@ -407,7 +412,7 @@ ${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image
         <div class="overflow-hidden rounded-2xl">${pic(s.img, s.imgAlt, 'aspect-[2/3] h-full w-full object-cover sm:aspect-auto')}</div>
       </div>
       <h3 class="mt-14 text-2xl sm:text-3xl">Our capabilities</h3>
-      <div class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">${s.items.map(([n, d]) => `<div class="border-t border-line pt-5"><h4 class="flex items-start gap-2.5 font-display text-lg font-medium text-navy-900"><span class="mt-1 text-brand-500">${icon('check', 'h-4 w-4')}</span>${n}</h4><p class="mt-2 pl-[26px] text-sm leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">${s.items.map(([n, d], i) => `<div class="group spot flex gap-4 rounded-xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft">${badge(CAP_ICONS[s.icon]?.[i % 4] || ['layers', 'clipboard', 'target', 'shield'][i % 4], { size: 'sm' })}<div><h4 class="font-display text-[17px] font-bold text-navy-900">${n}</h4><p class="mt-1.5 text-sm leading-relaxed text-muted">${d}</p></div></div>`).join('')}</div>
       <h3 class="mt-14 text-2xl sm:text-3xl">Key benefits</h3>
       <div class="mt-6 grid gap-4 sm:grid-cols-3">${s.benefits.map(([t, d], i) => `<div class="group rounded-2xl bg-mist p-6">${badge(['trending', 'target', 'shield'][i % 3], { size: 'sm' })}<h4 class="mt-4 font-display text-lg font-medium text-navy-900">${t}</h4><p class="mt-1 text-sm leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
     </div>
@@ -423,7 +428,7 @@ ${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image
         <h2 class="text-xl font-semibold">Other services</h2>
         <ul class="mt-2">${services.filter((x) => x.slug !== s.slug).map((x) => `<li><a href="/services/${x.slug}/" class="flex items-center justify-between border-b border-line py-3 text-[15px] font-medium text-navy-900 hover:text-brand-600">${x.short} ${icon('arrow', 'h-4 w-4')}</a></li>`).join('')}</ul>
       </div>
-      <div class="rounded-2xl bg-mist p-7"><h2 class="text-xl">Need ${s.short.toLowerCase()} support?</h2><p class="mt-2 text-sm text-muted">Tell us about the work and we’ll propose a support arrangement within one business day.</p><a href="#enquiry" data-track="service_sidebar_cta" class="btn-primary mt-5">Book a consultation</a></div>
+      <div class="rounded-2xl bg-gradient-to-br from-navy-900 to-brand-700 p-7 text-white"><h2 class="text-xl !text-white">Need ${s.short.toLowerCase()} support?</h2><p class="mt-2 text-sm text-navy-100">Tell us about the work and we’ll propose a support arrangement within one business day.</p><a href="#enquiry" data-track="service_sidebar_cta" class="btn-accent mt-5 w-full !rounded-md">Get a free proposal ${icon('arrow', 'h-4 w-4')}</a></div>
     </aside>
   </div>
 </section>
@@ -463,7 +468,7 @@ export function industriesPage() {
 ${pageHero({ eyebrow: 'Industries', h1: 'Industry-aware remote support', lead: 'AXION Remote Services aims to support businesses across multiple industries — shaping our support around the way your organisation works.', crumbs, image: 'industry-engineering', imageAlt: 'Tower cranes over a building under construction' })}
 <section class="section">
   <div class="container">
-    <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${features.map(([im, t, d, slug], fi) => { const ic = ['droplet', 'bank', 'scale', 'drafting', 'pulse', 'briefcase'][fi]; const og = slug === 'oil-gas'; return `<article class="group ${og ? 'sm:col-span-2 lg:col-span-1' : ''}"><div class="relative"><div class="overflow-hidden rounded-2xl ${og ? 'ring-2 ring-brand-500 ring-offset-4' : ''}">${img(im, t + ' – AXION Remote Services', 'aspect-[3/2] w-full object-cover')}</div>${og ? '<span class="absolute left-4 top-4 rounded-full bg-brand-500 px-3 py-1 text-[12px] font-semibold text-white">Priority sector</span>' : ''}${badge(ic, { size: 'lg', cls: '!absolute -bottom-7 left-6 !bg-white !bg-none' })}</div><div class="pt-12"><h2 class="text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p><a href="${og ? oilGas.path : `/services/${slug}/`}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">${og ? 'Explore oil &amp; gas support' : 'Related service'} ${icon('arrow', 'h-4 w-4')}</a></div></article>`; }).join('')}</div>
+    <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${features.map(([im, t, d, slug], fi) => { const ic = ['droplet', 'bank', 'scale', 'drafting', 'pulse', 'briefcase'][fi]; const og = slug === 'oil-gas'; return `<article class="group ${og ? 'sm:col-span-2 lg:col-span-1' : ''}"><div class="relative"><div class="overflow-hidden rounded-2xl ${og ? 'ring-2 ring-brand-500 ring-offset-4' : ''}">${img(im, t + ' – AXION Remote Services', 'aspect-[3/2] w-full object-cover')}</div>${og ? '<span class="absolute left-4 top-4 rounded-full bg-brand-500 px-3 py-1 text-[12px] font-semibold text-white">Priority sector</span>' : ''}${badge(ic, { size: 'lg', cls: '!absolute -bottom-7 left-6 !bg-white !bg-none' })}</div><div class="pt-12"><h2 class="no-bar text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p><a href="${og ? oilGas.path : `/services/${slug}/`}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">${og ? 'Explore oil &amp; gas support' : 'Related service'} ${icon('arrow', 'h-4 w-4')}</a></div></article>`; }).join('')}</div>
   </div>
 </section>
 <section class="section bg-navy-950">
@@ -531,7 +536,7 @@ const postCard = (p, { big = false } = {}) => `<article class="group relative fl
   <div class="overflow-hidden">${pic(p.image, p.imageAlt, `w-full object-cover transition duration-500 group-hover:scale-105 ${big ? 'aspect-[16/10] lg:h-full lg:aspect-auto' : 'aspect-[16/10]'}`)}</div>
   <div class="flex flex-1 flex-col p-6 ${big ? 'lg:justify-center lg:p-12' : 'sm:p-7'}">
     ${postMeta(p)}
-    <h2 class="mt-4 ${big ? 'text-2xl sm:text-[2rem] sm:leading-tight' : 'text-xl'}"><a href="/blog/${p.slug}/" class="after:absolute after:inset-0 group-hover:text-brand-600">${p.title}</a></h2>
+    <h2 class="no-bar mt-4 ${big ? 'text-2xl sm:text-[2rem] sm:leading-tight' : 'text-xl'}"><a href="/blog/${p.slug}/" class="after:absolute after:inset-0 group-hover:text-brand-600">${p.title}</a></h2>
     <p class="mt-3 flex-1 text-[15px] leading-relaxed text-muted">${p.excerpt}</p>
     <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">Read article ${icon('arrow', 'h-4 w-4')}</span>
   </div>
@@ -623,7 +628,7 @@ ${pageHero({ eyebrow: 'Trust and security', h1: 'Data Security, Confidentiality 
     </div>
   </div>
   <div class="container mt-14">${photoBand([['healthcare-documentation', 'Confidential healthcare records handled securely'], ['data-analyst', 'Access-controlled data processing'], ['accounting', 'Financial records handled with care']])}</div>
-  <div class="container mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">${security.map(([t, d, i]) => `<div class="group border-t border-line pt-6">${badge(i, { size: 'lg' })}<h2 class="mt-5 text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
+  <div class="container mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">${security.map(([t, d, i]) => `<div class="group border-t border-line pt-6">${badge(i, { size: 'lg' })}<h2 class="no-bar mt-5 text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
   <div class="container mt-12 max-w-4xl">
     <p class="text-lg leading-relaxed text-muted">We understand that every client may have different security requirements. Accordingly, we aim to align our operational practices with the applicable requirements and agreed standards of each client engagement.</p>
     <div class="mt-14 grid items-center gap-10 sm:grid-cols-2"><figure class="border-l-2 border-accent-500 pl-8"><blockquote class="font-display text-2xl leading-tight text-navy-900 sm:text-3xl">Your information, our responsibility.</blockquote><figcaption class="mt-3 text-sm text-muted">The AXION commitment to every client</figcaption></figure><div class="overflow-hidden rounded-2xl">${pic('office-collab', 'A bright, modern workspace', 'aspect-[4/3] w-full object-cover')}</div></div>
@@ -655,9 +660,9 @@ ${pageHero({ eyebrow: 'Contact', h1: 'Let’s talk about your remote support nee
         <div class="overflow-hidden rounded-2xl">${pic('operations-team', 'Workflow notes on a planning whiteboard', 'aspect-square w-full object-cover')}</div>
       </div>
     </div>
-    <div class="rounded-2xl border border-line bg-white p-6 sm:p-10">
-      <span class="eyebrow">Send us a message</span>
-      <h2 class="mb-6 text-2xl sm:text-3xl">Request a free consultation</h2>
+    <div class="form-card lg:self-start">
+      <span class="eyebrow !mb-3">Send us a message</span>
+      <h2 class="mb-5 text-2xl sm:text-[1.75rem]">Request a free consultation</h2>
       ${enquiryForm({ source: 'contact_page' })}
     </div>
   </div>
@@ -678,7 +683,7 @@ ${pageHero({ eyebrow: 'Where we work', h1: 'Remote outsourcing services for busi
   <div class="container grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">${countries.map((c) => `
     <a href="/outsourcing/${c.slug}/" class="group flex flex-col">
       <div class="overflow-hidden rounded-2xl">${cityImg(c.slug, 'aspect-[3/2] w-full object-cover')}</div>
-      <div class="mt-6 flex items-center gap-4">${badge('globe', { size: 'sm' })}<h2 class="text-2xl group-hover:text-brand-600">Outsourcing for ${c.name}</h2></div>
+      <div class="mt-6 flex items-center gap-4">${badge('globe', { size: 'sm' })}<h2 class="no-bar text-2xl group-hover:text-brand-600">Outsourcing for ${c.name}</h2></div>
       <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">${c.timezone}</p>
       <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">Learn more ${icon('arrow', 'h-4 w-4')}</span>
     </a>`).join('')}</div>

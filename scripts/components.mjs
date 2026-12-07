@@ -1,4 +1,5 @@
 import { site, services, countries, industries, process as PROCESS } from './data.mjs';
+import { posts } from './blog.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const abs = (p = '/') => site.url + p;
@@ -259,30 +260,42 @@ export function header(path) {
 // ── Footer ─────────────────────────────────────────────────────────────────
 export function footer() {
   const year = new Date().getFullYear();
-  const col = (title, links) => `<div><h2 class="mb-5 font-sans text-sm font-semibold text-white">${title}</h2><ul class="space-y-2.5 text-[15px]">${links.map(([h, t]) => `<li><a href="${h}" class="text-navy-200 transition hover:text-white">${t}</a></li>`).join('')}</ul></div>`;
+  const fDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0 text-brand-400 transition group-hover:translate-x-1" aria-hidden="true"><path d="M6 6l6 6-6 6M12 6l6 6-6 6"/></svg>';
+  const fHead = (t) => `<h2 class="foot-head">${t}</h2>`;
+  const linkList = (links) => `<ul class="space-y-3.5 text-[15px]">${links.map(([h, t]) => `<li><a href="${h}" class="group flex items-center gap-2.5 text-navy-100 transition hover:text-white">${chev}<span>${t}</span></a></li>`).join('')}</ul>`;
+  const contactRow = (ic, inner, href) => `<li class="flex items-start gap-3">${icon(ic, 'mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-400')}${href ? `<a href="${href}" class="break-all transition hover:text-white">${inner}</a>` : `<span>${inner}</span>`}</li>`;
   return `
-<footer class="bg-navy-950 text-navy-200">
-  <div class="container border-b border-white/10 py-14 lg:flex lg:items-end lg:justify-between lg:gap-10">
-    <p class="max-w-2xl font-display text-2xl leading-tight text-white sm:text-3xl">${site.slogan}</p>
-    <div class="mt-8 flex flex-wrap gap-3 lg:mt-0"><a href="/contact/" data-track="footer_cta" class="btn-white">Book a consultation</a><a href="mailto:${site.email}" class="btn-ghost-light">${site.email}</a>${site.phone ? `<a href="${telHref}" class="btn-ghost-light">${site.phone}</a>` : ''}</div>
-  </div>
-  <div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+<footer class="footer-bg relative isolate overflow-hidden text-navy-100">
+  <div class="container grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1.25fr_1fr] lg:gap-10 lg:py-20">
     <div>
-      <a href="/" aria-label="AXION Remote Services – home"><img src="/assets/img/logo-white.webp" alt="AXION Remote Services" width="720" height="404" loading="lazy" class="h-20 w-auto"></a>
-      <p class="mt-6 max-w-xs text-[15px] leading-relaxed">Remote business support for multinational companies. Established in India in ${site.foundingYear} in collaboration with Canadian business associates.</p>
-      ${site.linkedin || site.whatsapp ? `<div class="mt-6 flex gap-3">
-        ${site.linkedin ? `<a href="${site.linkedin}" rel="noopener" target="_blank" aria-label="AXION on LinkedIn" class="grid h-10 w-10 place-items-center rounded-lg border border-white/15 hover:border-white">${icon('linkedin', 'h-5 w-5')}</a>` : ''}
-        ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="WhatsApp AXION" class="grid h-10 w-10 place-items-center rounded-lg border border-white/15 hover:border-white">${icon('whatsapp', 'h-5 w-5')}</a>` : ''}
+      <a href="/" aria-label="AXION Remote Services – home" class="inline-block"><img src="/assets/img/logo-white.webp" alt="AXION Remote Services" width="720" height="404" loading="lazy" class="h-20 w-auto"></a>
+      <p class="mt-5 max-w-xs text-[15px] leading-relaxed">${site.slogan} Remote business support for multinational companies, established in India in ${site.foundingYear} with Canadian business associates.</p>
+      <ul class="mt-6 space-y-3 text-[15px]">
+        ${site.phone ? contactRow('phone', site.phone, telHref) : ''}
+        ${contactRow('mail', site.email, `mailto:${site.email}`)}
+        ${contactRow('pin', `${[site.addressLocality, site.addressRegion, site.addressCountry].filter(Boolean).join(', ')} · Serving clients worldwide`)}
+      </ul>
+      ${site.linkedin || site.whatsapp ? `<div class="mt-6 flex gap-2.5">
+        ${site.linkedin ? `<a href="${site.linkedin}" rel="noopener" target="_blank" aria-label="AXION on LinkedIn" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-brand-500 hover:text-white">${icon('linkedin', 'h-[18px] w-[18px]')}</a>` : ''}
+        ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" aria-label="WhatsApp AXION" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-brand-500 hover:text-white">${icon('whatsapp', 'h-[18px] w-[18px]')}</a>` : ''}
       </div>` : ''}
     </div>
-    ${col('Services', services.map((s) => [`/services/${s.slug}/`, s.short]))}
-    ${col('Where we work', countries.map((c) => [`/outsourcing/${c.slug}/`, c.name]))}
-    ${col('Company', [['/about/', 'About'], ['/industries/', 'Industries'], ['/industries/oil-and-gas/', 'Oil &amp; Gas'], ['/data-security/', 'Data security'], ['/blog/', 'Blog'], ['/contact/', 'Contact']])}
+    <div>${fHead('Our Services')}${linkList(services.map((s) => [`/services/${s.slug}/`, s.short]))}</div>
+    <div>${fHead('Recent Posts')}
+      <ul class="space-y-5">${posts.slice(0, 2).map((p) => `<li><a href="/blog/${p.slug}/" class="group flex items-center gap-4">
+        <span class="block h-[74px] w-[88px] shrink-0 overflow-hidden rounded-md">${img(p.image, '', 'h-full w-full object-cover transition duration-500 group-hover:scale-110', { sizes: '88px' })}</span>
+        <span class="min-w-0"><span class="flex items-center gap-1.5 text-[13px] text-navy-200">${icon('clock', 'h-3.5 w-3.5 text-brand-400')}${fDate(p.date)}</span><span class="mt-1 line-clamp-2 block font-display text-[15px] font-bold leading-snug text-white transition group-hover:text-brand-400">${esc(p.title)}</span></span>
+      </a></li>`).join('')}</ul>
+    </div>
+    <div>${fHead('Quick Links')}${linkList([['/about/', 'About us'], ['/industries/oil-and-gas/', 'Oil &amp; Gas support'], ['/outsourcing/', 'Where we work'], ['/data-security/', 'Data security'], ['/blog/', 'Blog']])}
+      <a href="/contact/" data-track="footer_cta" class="btn-accent mt-7 !rounded-md !px-5 !py-3 !text-sm">Book a consultation ${icon('arrow', 'h-4 w-4')}</a>
+    </div>
   </div>
-  <div class="border-t border-white/10">
-    <div class="container flex flex-col gap-3 py-6 text-[13px] text-navy-200/70 sm:flex-row sm:items-center sm:justify-between">
-      <p>© ${year} ${site.name}. All rights reserved.</p>
-      <p class="flex flex-wrap gap-x-5 gap-y-1"><a href="/privacy-policy/" class="hover:text-white">Privacy</a><a href="/terms-and-conditions/" class="hover:text-white">Terms</a><a href="/cookie-policy/" class="hover:text-white">Cookies</a><a href="/sitemap.xml" class="hover:text-white">Sitemap</a></p>
+  <div class="bg-brand-600 text-white">
+    <div class="container flex flex-col gap-3 py-5 pr-20 text-[14px] sm:flex-row sm:items-center sm:justify-between">
+      <p>© ${year} All rights reserved by <b class="font-semibold">${site.name}</b></p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1">${[['/privacy-policy/', 'Privacy Policy'], ['/terms-and-conditions/', 'Terms &amp; Conditions'], ['/cookie-policy/', 'Cookie Policy'], ['/sitemap.xml', 'Sitemap']].map(([h, t]) => `<a href="${h}" class="hover:underline hover:underline-offset-4">${t}</a>`).join('<span class="text-white/40" aria-hidden="true">|</span>')}</p>
     </div>
   </div>
 </footer>
@@ -300,7 +313,7 @@ ${site.phone || site.whatsapp ? `<div class="fixed bottom-[5.25rem] right-3 z-[6
 }
 
 // ── Shared sections ───────────────────────────────────────────────────────
-export function pageHero({ eyebrow, h1, lead, crumbs, image, imageAlt, ctas = true }) {
+export function pageHero({ eyebrow, h1, lead, crumbs, image, imageAlt, ctas = true, cta = ['/contact/', 'Book a consultation'] }) {
   // Inner-page banner: the photo fills the section; a navy wash keeps the text readable.
   return `
 <section class="relative isolate overflow-hidden bg-navy-950 text-white">
@@ -312,7 +325,7 @@ export function pageHero({ eyebrow, h1, lead, crumbs, image, imageAlt, ctas = tr
       <div class="animate-rise">${breadcrumbs(crumbs, { light: true })}</div>
       <h1 class="animate-rise text-[2.1rem] leading-[1.1] !text-white [animation-delay:120ms] sm:text-5xl lg:text-[3.3rem]">${h1}</h1>
       ${lead ? `<p class="animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-navy-100 [animation-delay:240ms]">${lead}</p>` : ''}
-      ${ctas ? `<div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]"><a href="/contact/" data-track="hero_cta" class="btn-white !rounded-full !px-7">Book a consultation</a><a href="/services/" class="btn-ghost-light !rounded-full !px-7">Explore services</a></div>` : ''}
+      ${ctas ? `<div class="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:360ms]"><a href="${cta[0]}" data-track="hero_cta" class="btn-accent !rounded-full !px-7">${cta[1]} ${icon('arrow', 'h-4 w-4')}</a><a href="/services/" class="btn-ghost-light !rounded-full !px-7">Explore services</a></div>` : ''}
     </div>
   </div>
 </section>`;
@@ -337,22 +350,23 @@ export function sectionHead(eyebrow, title, lead = '', { light = false, align = 
   </div>`;
 }
 
-export function faqBlock(faqs, { title = 'Questions we often hear', eyebrow = '', lead = '', photo = 'remote-call' } = {}) {
+export function faqBlock(faqs, { title = 'Questions we often hear', eyebrow = '', lead = '' } = {}) {
   return `
-<section class="section bg-mist">
-  <div class="container grid gap-12 lg:grid-cols-12">
+<section class="bg-gradient-to-b from-brand-50 to-[#f5f9ff] py-14 sm:py-16 lg:py-20">
+  <div class="container grid gap-10 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-4">
-      <h2 class="h2">${title}</h2>
-      <p class="mt-5 text-muted">${lead || `Something else on your mind? Email <a href="mailto:${site.email}" class="link">${site.email}</a>.`}</p>
-      ${photo ? `<div class="mt-10 overflow-hidden rounded-2xl">${pic(photo, 'A video call between AXION and a client team', 'aspect-[4/3] w-full object-cover')}</div>` : ''}
+      <span class="eyebrow">${eyebrow || 'FAQ'}</span>
+      <h2 class="text-[1.65rem] leading-tight sm:text-[2rem]">${title}</h2>
+      <p class="mt-5 text-[15px] text-muted">${lead || `Something else on your mind? Email <a href="mailto:${site.email}" class="link">${site.email}</a>.`}</p>
+      <a href="#enquiry" class="btn-primary mt-7 !rounded-md !px-5 !py-3 !text-sm">Ask us a question ${icon('arrow', 'h-4 w-4')}</a>
     </div>
-    <div class="border-t border-navy-900/15 lg:col-span-8" x-data="{a:1}">
-      ${faqs.map(([q, a], i) => `<div class="border-b border-navy-900/15">
-        <h3 class="font-sans"><button type="button" @click="a = a===${i + 1} ? 0 : ${i + 1}" :aria-expanded="a===${i + 1}" aria-controls="faq-${i}" class="flex w-full items-start justify-between gap-6 py-6 text-left font-display text-xl text-navy-900 sm:text-[22px]">
+    <div class="space-y-3 lg:col-span-8" x-data="{a:1}">
+      ${faqs.map(([q, a], i) => `<div class="faq-item" :class="a===${i + 1} && 'is-open'">
+        <h3 class="font-sans"><button type="button" @click="a = a===${i + 1} ? 0 : ${i + 1}" :aria-expanded="a===${i + 1}" aria-controls="faq-${i}" class="flex w-full items-center justify-between gap-5 px-5 py-4 text-left font-display text-[16px] font-bold text-navy-900 sm:px-6 sm:text-[17px]">
           <span>${esc(q)}</span>
-          <span class="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-navy-900/20 transition" :class="a===${i + 1} && 'rotate-45 bg-navy-900 text-white border-navy-900'"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition" :class="a===${i + 1} && 'rotate-45 !bg-brand-500 !text-white'"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
         </button></h3>
-        <div id="faq-${i}" x-show="a===${i + 1}" x-collapse.duration.250ms ${i === 0 ? '' : 'x-cloak'}><p class="max-w-2xl pb-6 leading-relaxed text-muted">${esc(a)}</p></div>
+        <div id="faq-${i}" x-show="a===${i + 1}" x-collapse.duration.250ms ${i === 0 ? '' : 'x-cloak'}><p class="border-t border-brand-100 px-5 pb-5 pt-4 text-[15px] leading-relaxed text-muted sm:px-6">${esc(a)}</p></div>
       </div>`).join('')}
     </div>
   </div>
@@ -362,7 +376,7 @@ export function faqBlock(faqs, { title = 'Questions we often hear', eyebrow = ''
 export function enquiryForm({ source = 'general', service = '', country = '' } = {}) {
   const countryOpts = ['United States', 'Canada', 'United Kingdom', 'Australia', 'New Zealand', 'Singapore', 'Germany', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain', 'Ireland', 'Netherlands', 'Other European country', 'India', 'Other'];
   return `
-<form x-data="enquiryForm({source:'${source}'})" @submit.prevent="submit" class="grid gap-4 sm:grid-cols-2" novalidate>
+<form x-data="enquiryForm({source:'${source}'})" @submit.prevent="submit" class="grid gap-x-4 gap-y-3.5 sm:grid-cols-2" novalidate>
   <label class="block"><span class="label">Full name *</span><input x-model="f.name" name="name" type="text" autocomplete="name" required maxlength="100" class="input" placeholder="Your name"></label>
   <label class="block"><span class="label">Business email *</span><input x-model="f.email" name="email" type="email" autocomplete="email" required maxlength="150" class="input" placeholder="name@company.com"></label>
   <label class="block"><span class="label">Company</span><input x-model="f.company" name="company" type="text" autocomplete="organization" maxlength="150" class="input" placeholder="Company name"></label>
@@ -371,28 +385,29 @@ export function enquiryForm({ source = 'general', service = '', country = '' } =
     <select x-model="f.country" x-init="f.country='${country}'" name="country" required class="input"><option value="">Select country</option>${countryOpts.map((c) => `<option${c === country ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
   <label class="block"><span class="label">Service of interest</span>
     <select x-model="f.service" x-init="f.service='${esc(service)}'" name="service" class="input"><option value="">Select a service</option>${services.map((s) => `<option${s.name === service ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}<option${service === 'Oil & Gas support' ? ' selected' : ''}>Oil &amp; Gas support</option><option>Multiple / not sure yet</option></select></label>
-  <label class="block sm:col-span-2"><span class="label">How can we help? *</span><textarea x-model="f.message" name="message" rows="4" required maxlength="3000" class="input" placeholder="Briefly describe the work, volumes and timelines"></textarea></label>
+  <label class="block sm:col-span-2"><span class="label">How can we help? *</span><textarea x-model="f.message" name="message" rows="3" required maxlength="3000" class="input" placeholder="Briefly describe the work, volumes and timelines"></textarea></label>
   <div class="hidden" aria-hidden="true"><label>Website<input x-model="f.website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-  <label class="flex items-start gap-3 text-sm text-muted sm:col-span-2"><input x-model="f.consent" type="checkbox" required class="mt-0.5 h-5 w-5 rounded border-slate-300 text-brand-500 focus:ring-brand-400"><span>I agree that AXION Remote Services may use these details to respond to my enquiry, as described in the <a href="/privacy-policy/" class="font-semibold text-brand-600 underline">Privacy Policy</a>.</span></label>
+  <label class="flex items-start gap-2.5 text-[13px] leading-relaxed text-muted sm:col-span-2"><input x-model="f.consent" type="checkbox" required class="mt-0.5 h-[18px] w-[18px] shrink-0 rounded border-slate-300 text-brand-500 focus:ring-brand-400"><span>I agree that AXION Remote Services may use these details to respond to my enquiry, as described in the <a href="/privacy-policy/" class="font-semibold text-brand-600 underline">Privacy Policy</a>.</span></label>
   <p x-show="error" x-text="error" x-cloak class="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 sm:col-span-2" role="alert"></p>
-  <div class="sm:col-span-2"><button type="submit" :disabled="busy" class="btn-primary w-full !py-4 disabled:opacity-60 sm:w-auto"><span x-text="busy ? 'Sending…' : 'Send enquiry'">Send enquiry</span></button></div>
+  <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between"><button type="submit" :disabled="busy" class="btn-accent w-full !rounded-md !py-3.5 disabled:opacity-60 sm:w-auto sm:!px-8"><span x-text="busy ? 'Sending…' : 'Send enquiry'">Send enquiry</span> ${icon('arrow', 'h-4 w-4')}</button><p class="flex items-center gap-2 text-[13px] text-muted">${icon('lock', 'h-4 w-4 text-brand-500')} We reply within one business day.</p></div>
 </form>`;
 }
 
 export function contactSection(opts = {}) {
   return `
 <section id="enquiry" class="section">
-  <div class="container grid gap-12 lg:grid-cols-12 lg:gap-16">
+  <div class="container grid gap-10 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-5">
       <h2 class="h2">${opts.title || 'Tell us what you’d like to take off your team’s plate.'}</h2>
       <p class="lead mt-6">${opts.lead || 'Share the work, volumes and timelines. We’ll review your requirements and come back with a practical remote support proposal.'}</p>
-      <dl class="mt-10 divide-y divide-line border-y border-line">
+      <dl class="mt-8 divide-y divide-line border-y border-line">
         ${[['Response time', 'Within one business day', 'clock'], ['First conversation', 'Free and without obligation', 'handshake'], ['Confidentiality', 'Respected from the first email', 'lock']].map(([t, d, ic]) => `<div class="flex items-center justify-between gap-6 py-4 text-[15px]"><dt class="flex items-center gap-3 text-muted">${badge(ic, { size: 'sm' })}${t}</dt><dd class="text-right font-medium text-navy-900">${d}</dd></div>`).join('')}
       </dl>
       <p class="mt-8 text-[15px] text-muted">Prefer email? <a href="mailto:${site.email}" class="link">${site.email}</a></p>
-      <div class="mt-10 overflow-hidden rounded-2xl">${pic(opts.photo || 'office-collab', 'A bright, modern workspace with desks and plants', 'aspect-[16/10] w-full object-cover')}</div>
+      <div class="mt-8 overflow-hidden rounded-xl">${pic(opts.photo || 'office-collab', 'A bright, modern workspace with desks and plants', 'aspect-[16/10] w-full object-cover')}</div>
     </div>
-    <div class="rounded-2xl border border-line bg-white p-6 shadow-soft sm:p-10 lg:col-span-7">
+    <div class="form-card lg:col-span-7 lg:self-start">
+      <h3 class="text-xl">Send us your requirements</h3><p class="mb-5 mt-1 text-[14px] text-muted">A few details are enough to start the conversation.</p>
       ${enquiryForm(opts)}
     </div>
   </div>
