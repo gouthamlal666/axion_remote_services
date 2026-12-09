@@ -10,8 +10,8 @@
   h1, h2, h3, h4 { overflow-wrap: break-word; }
   img, svg, video { max-width: 100%; }
   input, select, textarea { font-size: max(16px, 1em); } /* 16px+ stops iOS zooming into fields */
-  h1, h2, h3, h4 { @apply font-display font-bold text-ink; letter-spacing: -0.03em; line-height: 1.1; }
-  h3, h4 { @apply font-bold; letter-spacing: -0.015em; line-height: 1.3; }
+  h1, h2, h3, h4 { @apply font-display font-bold text-ink; letter-spacing: -0.01em; line-height: 1.12; }
+  h3, h4 { @apply font-bold; letter-spacing: 0; line-height: 1.3; }
   ::selection { @apply bg-brand-100 text-navy-900; }
   [x-cloak] { display: none !important; }
   :focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2; }
@@ -27,7 +27,7 @@
   .btn-white { @apply btn bg-white text-navy-900 hover:bg-brand-50; }
   .btn-ghost-light { @apply btn border border-white/25 text-white hover:border-white hover:bg-white/5; }
   /* Eyebrow echoes the logo's "— REMOTE SERVICES —" tagline: spaced capitals after a short orbit-blue rule. */
-  .eyebrow { @apply mb-5 inline-flex items-center gap-3 text-[12.5px] font-semibold uppercase tracking-[0.18em] text-brand-600; }
+  .eyebrow { @apply mb-5 inline-flex items-center gap-3 font-display text-[15px] font-normal uppercase tracking-[0.2em] text-brand-600; }
   .eyebrow::before { content: ""; @apply h-[2px] w-7 shrink-0 rounded-full bg-brand-500; }
   /* Highlighted words in headings: one logo-blue treatment everywhere (hl on light, hl-light on navy). */
   .hl { @apply text-brand-500; }
@@ -139,3 +139,9 @@
 @keyframes dot-fill { to { transform: scaleX(1); } }
 @keyframes frame-in { from { clip-path: inset(0 0 100% 0 round 26px); } to { clip-path: inset(0 0 0 0 round 26px); } }
 @keyframes bloom { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(1.75); opacity: 0; } }
+
+/* Capability cards: small dot-grid accent in the top-right corner */
+.cap-card::after { content: ""; position: absolute; top: 0; right: 0; width: 110px; height: 80px; pointer-events: none; background-image: radial-gradient(rgba(26,111,214,.28) 1.2px, transparent 1.6px); background-size: 12px 12px; -webkit-mask-image: radial-gradient(circle at top right, #000, transparent 75%); mask-image: radial-gradient(circle at top right, #000, transparent 75%); }
+
+/* Soft blue-to-cream card wash (shared by tinted cards) */
+.tint-card { background-color: #eef5fe; background-image: linear-gradient(135deg, #d9ecfd 0%, #ecf5fe 50%, #fcf6ea 100%); }

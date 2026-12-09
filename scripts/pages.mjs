@@ -412,8 +412,8 @@ ${pageHero({ eyebrow: 'Our services', h1: s.name, lead: s.summary, crumbs, image
         <div class="overflow-hidden rounded-2xl">${pic(s.img, s.imgAlt, 'aspect-[2/3] h-full w-full object-cover sm:aspect-auto')}</div>
       </div>
       <h3 class="mt-14 text-2xl sm:text-3xl">Our capabilities</h3>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">${s.items.map(([n, d], i) => `<div class="group spot flex gap-4 rounded-xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft">${badge(CAP_ICONS[s.icon]?.[i % 4] || ['layers', 'clipboard', 'target', 'shield'][i % 4], { size: 'sm' })}<div><h4 class="font-display text-[17px] font-bold text-navy-900">${n}</h4><p class="mt-1.5 text-sm leading-relaxed text-muted">${d}</p></div></div>`).join('')}</div>
-      <h3 class="mt-14 text-2xl sm:text-3xl">Key benefits</h3>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">${s.items.map(([n, d], i) => { const ic = CAP_ICONS[s.icon]?.[i % 4] || ['layers', 'clipboard', 'target', 'shield'][i % 4]; return `<div class="group spot cap-card relative flex gap-4 overflow-hidden rounded-xl border border-brand-100 tint-card p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft"><span aria-hidden="true" class="pointer-events-none absolute -bottom-5 -right-5 text-brand-500/10 transition duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-brand-500/20">${icon(ic, 'h-24 w-24')}</span>${badge(ic, { size: 'sm' })}<div class="relative"><h4 class="font-display text-[17px] font-bold text-navy-900">${n}</h4><p class="mt-1.5 text-sm leading-relaxed text-muted">${d}</p></div></div>`; }).join('')}</div>
+      <h3 class="mt-14 text-2xl sm:text-3xl">Why businesses choose AXION</h3>
       <div class="mt-6 grid gap-4 sm:grid-cols-3">${s.benefits.map(([t, d], i) => `<div class="group rounded-2xl bg-mist p-6">${badge(['trending', 'target', 'shield'][i % 3], { size: 'sm' })}<h4 class="mt-4 font-display text-lg font-medium text-navy-900">${t}</h4><p class="mt-1 text-sm leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
     </div>
     <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
@@ -628,7 +628,7 @@ ${pageHero({ eyebrow: 'Trust and security', h1: 'Data Security, Confidentiality 
     </div>
   </div>
   <div class="container mt-14">${photoBand([['healthcare-documentation', 'Confidential healthcare records handled securely'], ['data-analyst', 'Access-controlled data processing'], ['accounting', 'Financial records handled with care']])}</div>
-  <div class="container mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">${security.map(([t, d, i]) => `<div class="group border-t border-line pt-6">${badge(i, { size: 'lg' })}<h2 class="no-bar mt-5 text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p></div>`).join('')}</div>
+  <div class="container mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">${security.map(([t, d, i]) => `<div class="group spot cap-card relative overflow-hidden rounded-2xl border border-brand-100 tint-card p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft"><span aria-hidden="true" class="pointer-events-none absolute -bottom-6 -right-6 text-brand-500/10 transition duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-brand-500/20">${icon(i, 'h-28 w-28')}</span><div class="relative">${badge(i, { size: 'lg' })}<h2 class="no-bar mt-5 text-2xl">${t}</h2><p class="mt-2 text-[15px] leading-relaxed text-muted">${d}</p></div></div>`).join('')}</div>
   <div class="container mt-12 max-w-4xl">
     <p class="text-lg leading-relaxed text-muted">We understand that every client may have different security requirements. Accordingly, we aim to align our operational practices with the applicable requirements and agreed standards of each client engagement.</p>
     <div class="mt-14 grid items-center gap-10 sm:grid-cols-2"><figure class="border-l-2 border-accent-500 pl-8"><blockquote class="font-display text-2xl leading-tight text-navy-900 sm:text-3xl">Your information, our responsibility.</blockquote><figcaption class="mt-3 text-sm text-muted">The AXION commitment to every client</figcaption></figure><div class="overflow-hidden rounded-2xl">${pic('office-collab', 'A bright, modern workspace', 'aspect-[4/3] w-full object-cover')}</div></div>
@@ -649,21 +649,23 @@ ${pageHero({ eyebrow: 'Contact', h1: 'Let’s talk about your remote support nee
 <section class="section !pt-10">
   <div class="container grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
     <div class="space-y-5">
-      <a href="mailto:${site.email}" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('mail')}<span class="min-w-0"><span class="block text-sm font-semibold text-muted">Email us</span><span class="block break-all font-display text-lg font-semibold text-navy-900">${site.email}</span></span></a>
-      ${site.phone ? `<a href="tel:${site.phone.replace(/[^\d+]/g, '')}" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('phone')}<span><span class="block text-sm font-semibold text-muted">Call us</span><span class="block font-display text-lg font-semibold text-navy-900">${site.phone}</span></span></a>` : ''}
-      ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" class="card group flex items-center gap-4 p-6 transition hover:border-navy-900/30">${badge('whatsapp')}<span><span class="block text-sm font-semibold text-muted">WhatsApp</span><span class="block font-display text-lg font-semibold text-navy-900">Chat with us</span></span></a>` : ''}
-      <div class="card group flex items-center gap-4 p-6">${badge('pin')}<span><span class="block text-sm font-semibold text-muted">Head office</span><span class="block font-display text-lg font-semibold text-navy-900">${[site.addressLocality, site.addressRegion, site.addressCountry].filter(Boolean).join(', ')}</span><span class="block text-sm text-muted">Serving clients worldwide</span></span></div>
-      <div class="card group flex items-center gap-4 p-6">${badge('clock')}<span><span class="block text-sm font-semibold text-muted">Working hours</span><span class="block font-display text-lg font-semibold text-navy-900">Aligned to your time zone</span><span class="block text-sm text-muted">Overlap hours arranged per engagement</span></span></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div class="col-span-2 overflow-hidden rounded-2xl">${pic('office-collab', 'A bright, modern workspace', 'aspect-[16/10] w-full object-cover')}</div>
-        <div class="overflow-hidden rounded-2xl">${pic('hero-team', 'A modern open-plan office', 'aspect-square w-full object-cover')}</div>
-        <div class="overflow-hidden rounded-2xl">${pic('operations-team', 'Workflow notes on a planning whiteboard', 'aspect-square w-full object-cover')}</div>
-      </div>
+      <a href="mailto:${site.email}" class="card group flex items-center gap-4 border-brand-100 tint-card p-6 transition hover:border-navy-900/30">${badge('mail')}<span class="min-w-0"><span class="block text-sm font-semibold text-muted">Email us</span><span class="block break-all font-display text-lg font-semibold text-navy-900">${site.email}</span></span></a>
+      ${site.phone ? `<a href="tel:${site.phone.replace(/[^\d+]/g, '')}" class="card group flex items-center gap-4 border-brand-100 tint-card p-6 transition hover:border-navy-900/30">${badge('phone')}<span><span class="block text-sm font-semibold text-muted">Call us</span><span class="block font-display text-lg font-semibold text-navy-900">${site.phone}</span></span></a>` : ''}
+      ${site.whatsapp ? `<a href="https://wa.me/${site.whatsapp}" rel="noopener" target="_blank" class="card group flex items-center gap-4 border-brand-100 tint-card p-6 transition hover:border-navy-900/30">${badge('whatsapp')}<span><span class="block text-sm font-semibold text-muted">WhatsApp</span><span class="block font-display text-lg font-semibold text-navy-900">Chat with us</span></span></a>` : ''}
+      <div class="card group flex items-center gap-4 border-brand-100 tint-card p-6">${badge('pin')}<span><span class="block text-sm font-semibold text-muted">Head office</span><span class="block font-display text-lg font-semibold text-navy-900">${[site.addressLocality, site.addressRegion, site.addressCountry].filter(Boolean).join(', ')}</span><span class="block text-sm text-muted">Serving clients worldwide</span></span></div>
+      <div class="card group flex items-center gap-4 border-brand-100 tint-card p-6">${badge('clock')}<span><span class="block text-sm font-semibold text-muted">Working hours</span><span class="block font-display text-lg font-semibold text-navy-900">Aligned to your time zone</span><span class="block text-sm text-muted">Overlap hours arranged per engagement</span></span></div>
     </div>
-    <div class="form-card lg:self-start">
-      <span class="eyebrow !mb-3">Send us a message</span>
-      <h2 class="mb-5 text-2xl sm:text-[1.75rem]">Request a free consultation</h2>
-      ${enquiryForm({ source: 'contact_page' })}
+    <div class="space-y-5">
+      <div class="form-card">
+        <span class="eyebrow !mb-3">Send us a message</span>
+        <h2 class="mb-5 text-2xl sm:text-[1.75rem]">Request a free consultation</h2>
+        ${enquiryForm({ source: 'contact_page' })}
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="overflow-hidden rounded-2xl">${pic('office-collab', 'A bright, modern workspace', 'aspect-[4/3] h-full w-full object-cover')}</div>
+        <div class="overflow-hidden rounded-2xl">${pic('hero-team', 'A modern open-plan office', 'aspect-[4/3] h-full w-full object-cover')}</div>
+        <div class="overflow-hidden rounded-2xl">${pic('operations-team', 'Workflow notes on a planning whiteboard', 'aspect-[4/3] h-full w-full object-cover')}</div>
+      </div>
     </div>
   </div>
 </section>`;

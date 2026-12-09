@@ -151,7 +151,7 @@ ${article ? `<meta property="article:published_time" content="${article.publishe
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Karla:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/styles.css?v=${BUILD}">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -400,8 +400,8 @@ export function contactSection(opts = {}) {
     <div class="lg:col-span-5">
       <h2 class="h2">${opts.title || 'Tell us what you’d like to take off your team’s plate.'}</h2>
       <p class="lead mt-6">${opts.lead || 'Share the work, volumes and timelines. We’ll review your requirements and come back with a practical remote support proposal.'}</p>
-      <dl class="mt-8 divide-y divide-line border-y border-line">
-        ${[['Response time', 'Within one business day', 'clock'], ['First conversation', 'Free and without obligation', 'handshake'], ['Confidentiality', 'Respected from the first email', 'lock']].map(([t, d, ic]) => `<div class="flex items-center justify-between gap-6 py-4 text-[15px]"><dt class="flex items-center gap-3 text-muted">${badge(ic, { size: 'sm' })}${t}</dt><dd class="text-right font-medium text-navy-900">${d}</dd></div>`).join('')}
+      <dl class="mt-8 space-y-3">
+        ${[['Response time', 'Within one business day', 'clock'], ['First conversation', 'Free and without obligation', 'handshake'], ['Confidentiality', 'Respected from the first email', 'lock']].map(([t, d, ic]) => `<div class="flex items-center justify-between gap-6 rounded-xl border border-brand-100 tint-card px-5 py-4 text-[15px]"><dt class="flex items-center gap-3 text-muted">${badge(ic, { size: 'sm' })}${t}</dt><dd class="text-right font-medium text-navy-900">${d}</dd></div>`).join('')}
       </dl>
       <p class="mt-8 text-[15px] text-muted">Prefer email? <a href="mailto:${site.email}" class="link">${site.email}</a></p>
       <div class="mt-8 overflow-hidden rounded-xl">${pic(opts.photo || 'office-collab', 'A bright, modern workspace with desks and plants', 'aspect-[16/10] w-full object-cover')}</div>
@@ -439,23 +439,22 @@ export function serviceCard(s) {
 
 // Process is a genuine sequence → numbered timeline.
 const STEP_IMG = [['about-collaboration', 'A modern office building interior'], ['operations-team', 'Workflow notes on a planning whiteboard'], ['hero-slide-office', 'A quiet modern office with glass meeting rooms'], ['bpo-support', 'Delivering day-to-day remote support']];
-export function processSteps({ dark = false } = {}) {
-  return `<ol class="grid gap-10 border-t ${dark ? 'border-white/15' : 'border-navy-900/15'} sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">${PROCESS.map(([t, d], i) => `
-    <li class="relative pt-8">
-      <span class="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full ${i === 0 ? 'bg-accent-500' : dark ? 'bg-white/40' : 'bg-navy-900'}"></span>
-      <div class="flex items-center justify-between"><span class="font-display text-lg ${dark ? 'text-brand-200' : 'text-brand-600'}">Step ${i + 1}</span>${badge(['users', 'target', 'sliders', 'handshake'][i], { dark })}</div>
-      <h3 class="mt-2 text-[28px] ${dark ? '!text-white' : ''}">${t}</h3>
-      <p class="mt-3 leading-relaxed ${dark ? 'text-navy-200' : 'text-muted'}">${d}</p>
-      <div class="mt-6 overflow-hidden rounded-2xl">${pic(STEP_IMG[i][0], STEP_IMG[i][1], 'aspect-[4/3] w-full object-cover')}</div>
+export function processSteps() {
+  return `<ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${PROCESS.map(([t, d], i) => `
+    <li class="group tint-card relative flex flex-col overflow-hidden rounded-2xl border border-brand-100 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+      <div class="flex items-start justify-between gap-4">${badge(['users', 'target', 'sliders', 'handshake'][i])}<span class="font-display text-5xl font-bold leading-none tracking-tight text-brand-600">${String(i + 1).padStart(2, '0')}</span></div>
+      <h3 class="mt-6 text-2xl">${t}</h3>
+      <p class="mt-2 leading-relaxed text-muted">${d}</p>
+      <div class="mt-auto pt-6"><div class="overflow-hidden rounded-xl">${pic(STEP_IMG[i][0], STEP_IMG[i][1], 'aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105')}</div></div>
     </li>`).join('')}</ol>`;
 }
 
 const IND_IMG = ['industry-energy', 'industry-banking', 'industry-insolvency', 'industry-finance', 'engineering-designs', 'industry-engineering', 'healthcare-documentation', 'industry-professional'];
-export function industryGrid({ dark = true } = {}) {
-  return `<ul class="grid border-t ${dark ? 'border-white/15' : 'border-line'} sm:grid-cols-2">${industries.map((ind, i) => `
-    <li class="group flex items-start gap-6 border-b ${dark ? 'border-white/15' : 'border-line'} py-6 ${i % 2 === 0 ? 'sm:pr-8' : 'sm:border-l sm:pl-8'}">
-      <div class="relative w-24 shrink-0 sm:w-32"><div class="overflow-hidden rounded-lg">${pic(IND_IMG[i], ind.name, 'aspect-[4/3] w-full object-cover')}</div>${badge(ind.icon, { dark, size: 'sm', cls: `!absolute -bottom-3 -right-3 ${dark ? '!bg-brand-500 !bg-none !text-white !ring-4 !ring-navy-950' : '!bg-white !bg-none !ring-4 !ring-white'}` })}</div>
-      <div><h3 class="text-[22px] ${dark ? '!text-white' : ''}">${ind.name}</h3><p class="mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-navy-200' : 'text-muted'}">${ind.text}</p></div>
+export function industryGrid() {
+  return `<ul class="grid border-t border-white/15 sm:grid-cols-2">${industries.map((ind, i) => `
+    <li class="group flex items-start gap-6 border-b border-white/15 py-6 ${i % 2 === 0 ? 'sm:pr-8' : 'sm:border-l sm:pl-8'}">
+      <div class="relative w-24 shrink-0 sm:w-32"><div class="overflow-hidden rounded-lg">${pic(IND_IMG[i], ind.name, 'aspect-[4/3] w-full object-cover')}</div>${badge(ind.icon, { dark: true, size: 'sm', cls: '!absolute -bottom-3 -right-3 !bg-brand-500 !bg-none !text-white !ring-4 !ring-navy-950' })}</div>
+      <div><h3 class="text-[22px] !text-white">${ind.name}</h3><p class="mt-1.5 text-[15px] leading-relaxed text-navy-200">${ind.text}</p></div>
     </li>`).join('')}</ul>`;
 }
 
